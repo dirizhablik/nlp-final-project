@@ -8,30 +8,34 @@ Of the 200 sarcastic test tweets, the number caught by exactly each combination 
 
 | caught by | tweets |
 |---|---|
-| none | 39 |
-| rule | 73 |
-| tfidf | 22 |
-| rule + tfidf | 66 |
+| none | 26 |
+| rule | 50 |
+| tfidf | 11 |
+| roberta | 13 |
+| rule + tfidf | 15 |
+| rule + roberta | 23 |
+| tfidf + roberta | 11 |
+| rule + tfidf + roberta | 51 |
 
-Of the 1200 non-sarcastic tweets, 147 are flagged by every model and 431 by none.
+Of the 1200 non-sarcastic tweets, 54 are flagged by every model and 365 by none.
 
 ## 2. Errors by human difficulty and tweet length
 
 Recall on sarcastic tweets that the human majority did / did not recognize:
 
-| bucket | n | recall_rule | recall_tfidf |
-|---|---|---|---|
-| easy (3-5 of 5 humans) | 161 | 0.745 | 0.497 |
-| hard (0-2 of 5 humans) | 39 | 0.487 | 0.205 |
+| bucket | n | recall_rule | recall_tfidf | recall_roberta |
+|---|---|---|---|---|
+| easy (3-5 of 5 humans) | 161 | 0.745 | 0.497 | 0.565 |
+| hard (0-2 of 5 humans) | 39 | 0.487 | 0.205 | 0.179 |
 
 Recall and false-positive rate (fpr) by tweet length in words:
 
-| words | n_sarcastic | n_non_sarcastic | recall_rule | fpr_rule | recall_tfidf | fpr_tfidf |
-|---|---|---|---|---|---|---|
-| 0-9 | 14 | 345 | 0.571 | 0.409 | 0.429 | 0.281 |
-| 10-19 | 84 | 559 | 0.595 | 0.481 | 0.464 | 0.274 |
-| 20-29 | 61 | 222 | 0.820 | 0.559 | 0.475 | 0.288 |
-| 30+ | 41 | 74 | 0.756 | 0.716 | 0.341 | 0.203 |
+| words | n_sarcastic | n_non_sarcastic | recall_rule | fpr_rule | recall_tfidf | fpr_tfidf | recall_roberta | fpr_roberta |
+|---|---|---|---|---|---|---|---|---|
+| 0-9 | 14 | 345 | 0.571 | 0.409 | 0.429 | 0.281 | 0.357 | 0.180 |
+| 10-19 | 84 | 559 | 0.595 | 0.481 | 0.464 | 0.274 | 0.417 | 0.224 |
+| 20-29 | 61 | 222 | 0.820 | 0.559 | 0.475 | 0.288 | 0.656 | 0.162 |
+| 30+ | 41 | 74 | 0.756 | 0.716 | 0.341 | 0.203 | 0.439 | 0.189 |
 
 ## 3. Rule-based cues on test
 
@@ -58,39 +62,39 @@ Recall and false-positive rate (fpr) by tweet length in words:
 
 ### Sarcastic tweets every model misses (random sample)
 
-| id | text | n_humans_sarcastic | score_rule | score_tfidf |
-|---|---|---|---|---|
-| test-01226 | Wonderful human population and their caring nature to animals to continue to drink their milk and eat them day in day out! | 5 | 0.000 | 0.415 |
-| test-01290 | Masks work, that's why we don't have to wear them in pubs but do in shops! | 5 | 0.000 | 0.380 |
-| test-00180 | Boris Johnson is a great leader and all his team stick to the covid rules rules | 4 | 0.000 | 0.433 |
-| test-00507 | I am sorry, I forgot, I only exist when you need something! | 4 | 0.000 | 0.370 |
-| test-01128 | Boris Johnson is not a clown. The conservative party is not corrupt. | 1 | 0.000 | 0.425 |
-| test-01000 | I wanted to stock up on office supplies at Tesco but all I could find in the aisle was wine | 1 | 0.000 | 0.464 |
-| test-00244 | You look fantastic in that new dress.  It shows off your figure. | 0 | 0.000 | 0.427 |
-| test-01025 | I am just loving life in Covid times. Long may it last! | 3 | 0.000 | 0.393 |
+| id | text | n_humans_sarcastic | score_rule | score_tfidf | score_roberta |
+|---|---|---|---|---|---|
+| test-00346 | I swear stupid people were put on this earth to test my anger management skills | 2 | 0.000 | 0.395 | 0.061 |
+| test-00767 | I think men are better than women, they provide for us. We should thank them more often for being protectors.  | 3 | 0.000 | 0.438 | 0.029 |
+| test-00009 | Sometimes I lay in bed and think about how today will be the day I make my life better. Exercise, drinking water, eating healthy. Then I wake up.  | 1 | 0.000 | 0.422 | 0.021 |
+| test-01290 | Masks work, that's why we don't have to wear them in pubs but do in shops! | 5 | 0.000 | 0.380 | 0.047 |
+| test-00507 | I am sorry, I forgot, I only exist when you need something! | 4 | 0.000 | 0.370 | 0.050 |
+| test-00348 | You can tell ted cruz cares about Texas.  He came back from Cancun to be with his fellow Texans | 2 | 0.000 | 0.333 | 0.020 |
+| test-00556 | Another great patch guys, you fully used the test server! | 2 | 0.000 | 0.390 | 0.069 |
+| test-00048 | I’m soo excited to cook a three course Christmas dinner for my whole family this year!  | 3 | 0.000 | 0.462 | 0.020 |
 
 ### Non-sarcastic tweets every model flags (random sample)
 
-| id | text | n_humans_sarcastic | score_rule | score_tfidf |
-|---|---|---|---|---|
-| test-01112 | is unfair that boris johnson held a party while families went without seeing their dying relatives. | 0 | 1.000 | 0.584 |
-| test-00526 | It's a small thing, I have used Twitter for a while.  Never had  blue tick, or anything else granted me.  Someone must know.  Please ? | 0 | 1.000 | 0.537 |
-| test-01289 | Oh dear.  Didn't see this coming.... but we did. | 2 | 1.000 | 0.554 |
-| test-00239 | Aww yis - very cool to be on this list of awesome people! | 1 | 1.000 | 0.566 |
-| test-00914 | When you hear Mike Dean is on VAR you know what happens next. He tried desperately to cancel our shout for a penalty. | 3 | 1.000 | 0.635 |
-| test-00144 | Magpies NEVER give up ⚫⚪,  Especially against 12 👀 | 3 | 2.000 | 0.501 |
-| test-00692 | It's really annoying how often the travel requirements/covid restrictions are changing. I'm really stressed that the government have now introduced an additional 2 tests for travelers just before my trip to Paris! | 0 | 1.000 | 0.520 |
-| test-00345 | And when he leaves, don't bring him to United 👍  Don't forget to have an auction for Pogba too | 2 | 1.000 | 0.589 |
+| id | text | n_humans_sarcastic | score_rule | score_tfidf | score_roberta |
+|---|---|---|---|---|---|
+| test-00485 | I nominate this numb nut to have his citizenship revoked. You?? | 2 | 1.000 | 0.547 | 0.981 |
+| test-01227 | The only major party that opposes the ridiculous covid measures is the …………….? I’ll give you a clue it isn’t Labour, Lib Dems, SNP, Plaid, etc | 2 | 2.000 | 0.505 | 0.513 |
+| test-01200 | Beyond stressed about tomorrow for clients cancelling on the day, I really can’t afford another Christmas period not working cause the government have decided to jump the gun and shut us down 😢 | 0 | 1.000 | 0.686 | 0.969 |
+| test-00430 | Tell people that most likely it will end up being burnt in an existing or planned incinerator … 🔥 | 1 | 1.000 | 0.567 | 0.886 |
+| test-01047 | You must have a certain level of bothered… to attend the gym with a full face of make up??? | 3 | 1.000 | 0.618 | 0.599 |
+| test-00231 | Wow that’s mad I only realised he had one arm at the end of the video 🤣😅😭 | 1 | 2.000 | 0.533 | 0.983 |
+| test-00469 | He bottled throwing the headband on the floor again 😂 | 2 | 1.000 | 0.518 | 0.978 |
+| test-01354 | Lucky I’m not going to that then… | 3 | 1.000 | 0.553 | 0.992 |
 
-### Task C pairs every model (rule, tfidf) ranks the wrong way round (46 of 200; random sample)
+### Task C pairs every model (rule, tfidf, roberta) ranks the wrong way round (24 of 200; random sample)
 
 | pair_id | sarcastic | rephrase | human_correct |
 |---|---|---|---|
-| taskC-168 | I see ITV have new drama starting next week think it's about a police detective with personal problems that i'll make change then. | I see itv are starting a new crime drama next week. It doesn't look very original. | True |
-| taskC-108 | I think Boris Johnson deserves his parties after the great job he does for the country these past few years | So Boris has made a hash of Brexit, let 150,000 people die and lied through his teeth but still thinks he deserves a boozy bash! Nothing surprises me about him any more sadly. | True |
-| taskC-112 | such a good morning, computer froze, update then crashed my laptop, just spilt a cup of coffee. Can the week honestly get any better than this!! | Such a bad start to the day - laptop is on the blink & i've just spilt a full cup of coffee. Get me to five o'clock ASAP | True |
-| taskC-198 | Thanks Boris Johnson for restricting travel abroad (again) due to the new virus strain and your concern for the public health. I heard next week your banning fast food beacuse thats just as dangerous right? | The reasoning behind the tightening of travel restrictions in the UK is flawed - If the goverment had real concern for the public health fast food would have been banned years ago. | True |
+| taskC-065 | What a ‘saint’ Harry is - laying into his father for receiving donations by a Saudi billionaire, when Harry did exactly the same thing with Sentebale, and we’ve all seen Megs wear earrings that were a gift from another controversial Saudi billionaire. Hypocrisy at its finest, ladies and gents! | Bizarre how Harry is laying into his father for receiving donations by a Saudi billionaire, when Harry did exactly the same thing with Sentebale - and we’ve all seen Megs wear earrings that were a gift from another controversial Saudi billionaire. Hypocrisy at its finest, ladies and gents! | True |
+| taskC-125 | Boris johnson must host the best parties | is unfair that boris johnson held a party while families went without seeing their dying relatives. | True |
+| taskC-001 | Anthony Taylor is such a fair referee, I wish he was put in charge of more chelsea matches | I hope Anthony Taylor is never put in charge of a Chelsea match again | True |
 | taskC-151 | I think we might want to worry a little more about the risks posed by the Omicron variant than fretting over a Zoom quiz that took place a year ago.  Just a thought. | Omicron seems to be a big threat, I think we should drop inquiries into last years parties and focus on this instead. | True |
-| taskC-184 | Disappointed at Boris, no cheese or wine visible at last nights announcement, not even a party hat in sight | Is the PM aware of any party's in the background while making his announcement | True |
-| taskC-010 | can’t believe the covid vaccine made me lose a limb. i thought being tracked was the only side effect  | can’t believe people think the covid vaccine will plant a tracker inside you. it’s for the benefit of your health and nothing else. | True |
-| taskC-057 | Just loving the weather, t-shirt and shorts sort of day. Not. | The weather continues to be horrible, typical winter weather, dark, wet and cold. | True |
+| taskC-091 | Politicians are so honest it melts my heart | Politicians are nothing more than a corrupt, vile, self-serving wastes of thieves with a contempt for the electorate they purport to serve. | True |
+| taskC-079 | Biden is a great President like none other we have had | Biden's ratings take another hit. | True |
+| taskC-099 | Sometimes I lay in bed and think about how today will be the day I make my life better. Exercise, drinking water, eating healthy. Then I wake up.  | I often dream about making my life better, by eating healthy, drinking water and exercising.  | True |
+| taskC-002 | What a glorious weather today  | the weather is gloomy, just raining and dull.  | True |

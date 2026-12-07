@@ -17,7 +17,17 @@
         "rephrase_flagged": 0.27906976744186046,
         "flip_rate": 0.21705426356589147,
         "pairwise_accuracy": 0.5038759689922481,
-        "mean_score_drop": 0.025119673809195844
+        "mean_score_drop": 0.025119673809195935
+      }
+    },
+    "roberta": {
+      "overall": {
+        "n_pairs": 129,
+        "sarcastic_flagged": 0.4496124031007752,
+        "rephrase_flagged": 0.17829457364341086,
+        "flip_rate": 0.34108527131782945,
+        "pairwise_accuracy": 0.6589147286821705,
+        "mean_score_drop": 0.22610463468401237
       }
     }
   },
@@ -58,7 +68,7 @@
         "rephrase_flagged": 0.375,
         "flip_rate": 0.22,
         "pairwise_accuracy": 0.5575,
-        "mean_score_drop": 0.03737675568035957
+        "mean_score_drop": 0.037376755680359613
       },
       "human_correct": {
         "n_pairs": 194,
@@ -66,7 +76,7 @@
         "rephrase_flagged": 0.3865979381443299,
         "flip_rate": 0.21649484536082475,
         "pairwise_accuracy": 0.5515463917525774,
-        "mean_score_drop": 0.03596211317350285
+        "mean_score_drop": 0.03596211317350289
       },
       "human_wrong": {
         "n_pairs": 6,
@@ -74,7 +84,33 @@
         "rephrase_flagged": 0.0,
         "flip_rate": 0.3333333333333333,
         "pairwise_accuracy": 0.75,
-        "mean_score_drop": 0.0831168634020603
+        "mean_score_drop": 0.08311686340206036
+      }
+    },
+    "roberta": {
+      "overall": {
+        "n_pairs": 200,
+        "sarcastic_flagged": 0.455,
+        "rephrase_flagged": 0.155,
+        "flip_rate": 0.375,
+        "pairwise_accuracy": 0.685,
+        "mean_score_drop": 0.27445973878726365
+      },
+      "human_correct": {
+        "n_pairs": 194,
+        "sarcastic_flagged": 0.4587628865979381,
+        "rephrase_flagged": 0.14432989690721648,
+        "flip_rate": 0.38144329896907214,
+        "pairwise_accuracy": 0.6907216494845361,
+        "mean_score_drop": 0.2887058545134424
+      },
+      "human_wrong": {
+        "n_pairs": 6,
+        "sarcastic_flagged": 0.3333333333333333,
+        "rephrase_flagged": 0.5,
+        "flip_rate": 0.16666666666666666,
+        "pairwise_accuracy": 0.5,
+        "mean_score_drop": -0.18616466969251633
       }
     }
   }
