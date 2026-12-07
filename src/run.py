@@ -28,6 +28,7 @@ logger = logging.getLogger(__name__)
 
 
 def parse_args() -> argparse.Namespace:
+    """Read --model, --split and the optional --seed from the command line."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, choices=MODEL_NAMES)
     parser.add_argument("--split", required=True, choices=("val", "test"))
@@ -71,6 +72,7 @@ def predict_split(model: SarcasmModel, df: pd.DataFrame) -> tuple[pd.DataFrame, 
 
 
 def main() -> None:
+    """Train on val (or load the saved model on test), evaluate, write results/<run>/."""
     setup_logging()
     args = parse_args()
     config = load_config(args.model)

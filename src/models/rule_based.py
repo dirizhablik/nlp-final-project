@@ -169,6 +169,7 @@ class RuleBasedModel(SarcasmModel):
         candidates = threshold_grid(self.config["threshold_search"])
 
         def tune_threshold(w: np.ndarray) -> tuple[float, float, list[dict[str, float]]]:
+            """Best val threshold (and its F1) for cue weights w."""
             return best_threshold(y_val, val_fired @ w, candidates)
 
         search = self.config["weight_search"]

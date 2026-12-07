@@ -46,19 +46,6 @@ except `torch` (Colab already provides it), trains and evaluates RoBERTa, reruns
 analysis, and downloads `results.zip` for you to copy into `results/` and commit. Fine-tuning RoBERTa
 needs a GPU in practice: on an 8 GB Mac with MPS it swaps and an epoch takes far too long.
 
-**If the repo lives in an iCloud-synced folder** (e.g. Desktop or Documents with iCloud Drive on),
-macOS can evict files from `.venv/` and `checkpoints/` to the cloud, and Python then hangs while
-importing them. Keep those two out of iCloud with a `.nosync` folder and a symlink (both names are
-gitignored):
-
-```bash
-python3.12 -m venv .venv.nosync && ln -s .venv.nosync .venv
-mkdir checkpoints.nosync && ln -s checkpoints.nosync checkpoints
-```
-
-If Hugging Face downloads stall at 0% CPU, set `HF_HUB_DISABLE_XET=1` for the first download of
-`roberta-base`.
-
 ## Data
 
 The raw files are committed in `data/raw/`. They come from
@@ -287,6 +274,14 @@ The final report is `report/final_report.md`.
 - Before pushing, run `make lint test`. Use `make format` to auto-fix style.
 - Hyperparameters go in `configs/*.yaml`, not in code.
 - Use `logging` rather than `print`.
+
+## Troubleshooting
+
+- **Python hangs on import (macOS with iCloud Drive).** iCloud can evict files in `.venv/` and
+  `checkpoints/`. Keep them out of iCloud (both names are gitignored):
+  `python3.12 -m venv .venv.nosync && ln -s .venv.nosync .venv` and
+  `mkdir checkpoints.nosync && ln -s checkpoints.nosync checkpoints`.
+- **The `roberta-base` download stalls at 0%.** Set `HF_HUB_DISABLE_XET=1` for the first download.
 
 ## References
 

@@ -110,6 +110,7 @@ def human_metrics(human: pd.DataFrame, seed: int) -> dict[str, Any]:
 
 
 def main() -> None:
+    """Compare each model's test predictions with the human annotations and write the JSON."""
     setup_logging()
     config = load_config()
     results_dir = project_path(config, "results_dir")

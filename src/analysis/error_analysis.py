@@ -54,6 +54,7 @@ def load_predictions(results_dir: Path) -> pd.DataFrame:
 
 
 def model_names(df: pd.DataFrame) -> list[str]:
+    """Model names in a merged predictions frame, read from its pred_<model> columns."""
     return [c.removeprefix("pred_") for c in df.columns if c.startswith("pred_")]
 
 
@@ -136,6 +137,7 @@ def rule_cue_stats(df: pd.DataFrame) -> list[dict[str, Any]]:
 
 
 def tfidf_top_features(results_dir: Path, k: int = 12) -> dict[str, list]:
+    """The k strongest TF-IDF features per class, from the saved test report ({} if missing)."""
     path = results_dir / "tfidf" / "test.json"
     if not path.exists():
         return {}
@@ -202,6 +204,7 @@ def _table(rows: list[dict[str, Any]]) -> str:
 
 
 def to_markdown(report: dict[str, Any]) -> str:
+    """Render the error-analysis report as the Markdown in results/error_analysis.md."""
     ov = report["overlap"]
     subsets = ov["sarcastic_caught_by_exactly"]
     parts = [
@@ -245,6 +248,7 @@ def to_markdown(report: dict[str, Any]) -> str:
 
 
 def main() -> None:
+    """Analyze the saved predictions and write results/error_analysis.{md,json}."""
     setup_logging()
     config = load_config()
     results_dir = project_path(config, "results_dir")

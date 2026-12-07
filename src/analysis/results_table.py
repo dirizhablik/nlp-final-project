@@ -91,6 +91,7 @@ def _cell(key: str, value: object) -> str:
 
 
 def render(table: pd.DataFrame, fmt: str) -> str:
+    """Format the collected table as "markdown" or "latex" (booktabs) text."""
     header = ["Model", *COLUMNS.values()]
     body = [
         [LABELS.get(row["model"], row["model"]), *(_cell(k, row[k]) for k in COLUMNS)]
@@ -111,6 +112,7 @@ def render(table: pd.DataFrame, fmt: str) -> str:
 
 
 def main() -> None:
+    """Print the results table for the chosen split and format."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--split", default="test", choices=("val", "test"))
     parser.add_argument("--format", default="markdown", choices=("markdown", "latex"))

@@ -105,6 +105,7 @@ def _agg(rows: list[dict[str, Any]], fn: Callable[[list[float]], Any]) -> dict[s
 
 
 def to_markdown(report: dict[str, Any]) -> str:
+    """Render the pairwise tests and seed summaries as Markdown tables."""
     lines = [
         "| a | b | F1(a) - F1(b) | 95% CI | P(a not better) |",
         "|---|---|---|---|---|",
@@ -126,6 +127,7 @@ def to_markdown(report: dict[str, Any]) -> str:
 
 
 def main() -> None:
+    """Run the paired tests and seed summaries and write results/significance.json."""
     setup_logging()
     config = load_config()
     results_dir = project_path(config, "results_dir")

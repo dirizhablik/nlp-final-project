@@ -125,6 +125,7 @@ def runs(checkpoints_dir: Path) -> list[tuple[str, str]]:
 
 
 def main() -> None:
+    """Score every trained run on the rephrase pairs and write results/rephrase.json."""
     setup_logging()
     base = load_config()
     results_dir = project_path(base, "results_dir")

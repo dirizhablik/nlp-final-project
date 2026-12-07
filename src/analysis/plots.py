@@ -299,6 +299,7 @@ def plot_rephrase(results_dir: Path, out_dir: Path) -> Path | None:
 
 
 def main() -> None:
+    """Draw every figure from results/ into results/figures/."""
     setup_logging()
     results_dir = project_path(load_config(), "results_dir")
     out_dir = results_dir / "figures"
