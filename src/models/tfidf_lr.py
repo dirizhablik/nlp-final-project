@@ -29,6 +29,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 
+from src.data import with_rephrases
 from src.evaluate import Timer, best_threshold, f1_sarcastic, threshold_grid
 from src.models.base import SarcasmModel
 
@@ -164,3 +165,12 @@ class TfidfLRModel(SarcasmModel):
         model = super().load(directory)
         model.pipeline = joblib.load(directory / PIPELINE_FILE)
         return model
+
+
+class TfidfAugModel(TfidfLRModel):
+    """TF-IDF + LR trained on train plus the author rephrases as extra non-sarcastic examples."""
+
+    name = "tfidf_aug"
+
+    def fit(self, train: pd.DataFrame, val: pd.DataFrame) -> None:
+        super().fit(with_rephrases(train), val)

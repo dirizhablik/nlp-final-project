@@ -36,3 +36,9 @@ htmlcov/
 .idea/
 .vscode/
 *.swp
+
+# --- macOS iCloud: real folders named *.nosync, symlinked as .venv / checkpoints ---
+*.nosync/
+*.icloud-old/
+.venv
+checkpoints

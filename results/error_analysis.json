@@ -1,0 +1,438 @@
+{
+  "models": [
+    "rule",
+    "tfidf",
+    "roberta"
+  ],
+  "overlap": {
+    "n_sarcastic": 200,
+    "sarcastic_caught_by_exactly": {
+      "none": 26,
+      "rule": 50,
+      "tfidf": 11,
+      "roberta": 13,
+      "rule + tfidf": 15,
+      "rule + roberta": 23,
+      "tfidf + roberta": 11,
+      "rule + tfidf + roberta": 51
+    },
+    "n_non_sarcastic": 1200,
+    "false_positive_by_all": 54,
+    "false_positive_by_none": 365
+  },
+  "by_human_difficulty": [
+    {
+      "bucket": "easy (3-5 of 5 humans)",
+      "n": 161,
+      "recall_rule": 0.7453416149068323,
+      "recall_tfidf": 0.4968944099378882,
+      "recall_roberta": 0.5652173913043478
+    },
+    {
+      "bucket": "hard (0-2 of 5 humans)",
+      "n": 39,
+      "recall_rule": 0.48717948717948717,
+      "recall_tfidf": 0.20512820512820512,
+      "recall_roberta": 0.1794871794871795
+    }
+  ],
+  "by_length": [
+    {
+      "words": "0-9",
+      "n_sarcastic": 14,
+      "n_non_sarcastic": 345,
+      "recall_rule": 0.5714285714285714,
+      "fpr_rule": 0.40869565217391307,
+      "recall_tfidf": 0.42857142857142855,
+      "fpr_tfidf": 0.2811594202898551,
+      "recall_roberta": 0.35714285714285715,
+      "fpr_roberta": 0.17971014492753623
+    },
+    {
+      "words": "10-19",
+      "n_sarcastic": 84,
+      "n_non_sarcastic": 559,
+      "recall_rule": 0.5952380952380952,
+      "fpr_rule": 0.481216457960644,
+      "recall_tfidf": 0.4642857142857143,
+      "fpr_tfidf": 0.2737030411449016,
+      "recall_roberta": 0.4166666666666667,
+      "fpr_roberta": 0.22361359570661896
+    },
+    {
+      "words": "20-29",
+      "n_sarcastic": 61,
+      "n_non_sarcastic": 222,
+      "recall_rule": 0.819672131147541,
+      "fpr_rule": 0.5585585585585585,
+      "recall_tfidf": 0.47540983606557374,
+      "fpr_tfidf": 0.2882882882882883,
+      "recall_roberta": 0.6557377049180327,
+      "fpr_roberta": 0.16216216216216217
+    },
+    {
+      "words": "30+",
+      "n_sarcastic": 41,
+      "n_non_sarcastic": 74,
+      "recall_rule": 0.7560975609756098,
+      "fpr_rule": 0.7162162162162162,
+      "recall_tfidf": 0.34146341463414637,
+      "fpr_tfidf": 0.20270270270270271,
+      "recall_roberta": 0.43902439024390244,
+      "fpr_roberta": 0.1891891891891892
+    }
+  ],
+  "rule_cues": [
+    {
+      "cue": "sentiment_contrast",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.205,
+      "fires_on_non_sarcastic": 0.12166666666666667,
+      "precision_when_fired": 0.2192513368983957
+    },
+    {
+      "cue": "intensifier",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.37,
+      "fires_on_non_sarcastic": 0.15916666666666668,
+      "precision_when_fired": 0.2792452830188679
+    },
+    {
+      "cue": "exaggeration",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.17,
+      "fires_on_non_sarcastic": 0.09833333333333333,
+      "precision_when_fired": 0.2236842105263158
+    },
+    {
+      "cue": "interjection",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.11,
+      "fires_on_non_sarcastic": 0.020833333333333332,
+      "precision_when_fired": 0.46808510638297873
+    },
+    {
+      "cue": "punctuation",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.165,
+      "fires_on_non_sarcastic": 0.10916666666666666,
+      "precision_when_fired": 0.20121951219512196
+    },
+    {
+      "cue": "all_caps",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.16,
+      "fires_on_non_sarcastic": 0.11333333333333333,
+      "precision_when_fired": 0.19047619047619047
+    },
+    {
+      "cue": "quotes",
+      "weight": 0.0,
+      "fires_on_sarcastic": 0.04,
+      "fires_on_non_sarcastic": 0.0275,
+      "precision_when_fired": 0.1951219512195122
+    },
+    {
+      "cue": "emoji",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.045,
+      "fires_on_non_sarcastic": 0.02,
+      "precision_when_fired": 0.2727272727272727
+    }
+  ],
+  "tfidf_top_features": {
+    "sarcastic": [
+      [
+        "love",
+        1.7895
+      ],
+      [
+        "fun",
+        1.5884
+      ],
+      [
+        "wow",
+        1.4004
+      ],
+      [
+        "oh",
+        1.4004
+      ],
+      [
+        "wait",
+        1.3628
+      ],
+      [
+        "nice",
+        1.2449
+      ],
+      [
+        "dying",
+        1.233
+      ],
+      [
+        "you",
+        1.1569
+      ],
+      [
+        "cool",
+        1.1548
+      ],
+      [
+        "lol",
+        1.1046
+      ],
+      [
+        "should",
+        1.0872
+      ],
+      [
+        "love it",
+        1.086
+      ]
+    ],
+    "non_sarcastic": [
+      [
+        "url",
+        -2.7765
+      ],
+      [
+        "want",
+        -1.5262
+      ],
+      [
+        "please",
+        -1.1681
+      ],
+      [
+        "new",
+        -1.1293
+      ],
+      [
+        "there",
+        -1.0763
+      ],
+      [
+        "want to",
+        -1.0589
+      ],
+      [
+        "them",
+        -1.0351
+      ],
+      [
+        "why",
+        -0.9575
+      ],
+      [
+        "since",
+        -0.9068
+      ],
+      [
+        "was",
+        -0.9059
+      ],
+      [
+        "other",
+        -0.9026
+      ],
+      [
+        "listen",
+        -0.8758
+      ]
+    ]
+  },
+  "examples": {
+    "missed_by_all": [
+      {
+        "id": "test-00346",
+        "text": "I swear stupid people were put on this earth to test my anger management skills",
+        "n_humans_sarcastic": 2,
+        "score_rule": 0.0,
+        "score_tfidf": 0.3947640758602394,
+        "score_roberta": 0.0608519986271858
+      },
+      {
+        "id": "test-00767",
+        "text": "I think men are better than women, they provide for us. We should thank them more often for being protectors. ",
+        "n_humans_sarcastic": 3,
+        "score_rule": 0.0,
+        "score_tfidf": 0.4384774233640325,
+        "score_roberta": 0.0292685627937316
+      },
+      {
+        "id": "test-00009",
+        "text": "Sometimes I lay in bed and think about how today will be the day I make my life better. Exercise, drinking water, eating healthy. Then I wake up. ",
+        "n_humans_sarcastic": 1,
+        "score_rule": 0.0,
+        "score_tfidf": 0.422269724783127,
+        "score_roberta": 0.0205118861049413
+      },
+      {
+        "id": "test-01290",
+        "text": "Masks work, that's why we don't have to wear them in pubs but do in shops!",
+        "n_humans_sarcastic": 5,
+        "score_rule": 0.0,
+        "score_tfidf": 0.3804661984481344,
+        "score_roberta": 0.0471647381782531
+      },
+      {
+        "id": "test-00507",
+        "text": "I am sorry, I forgot, I only exist when you need something!",
+        "n_humans_sarcastic": 4,
+        "score_rule": 0.0,
+        "score_tfidf": 0.3696013835434152,
+        "score_roberta": 0.0500324666500091
+      },
+      {
+        "id": "test-00348",
+        "text": "You can tell ted cruz cares about Texas.  He came back from Cancun to be with his fellow Texans",
+        "n_humans_sarcastic": 2,
+        "score_rule": 0.0,
+        "score_tfidf": 0.3328917843647481,
+        "score_roberta": 0.0199985597282648
+      },
+      {
+        "id": "test-00556",
+        "text": "Another great patch guys, you fully used the test server!",
+        "n_humans_sarcastic": 2,
+        "score_rule": 0.0,
+        "score_tfidf": 0.3895138570476922,
+        "score_roberta": 0.06904087215662
+      },
+      {
+        "id": "test-00048",
+        "text": "I\u2019m soo excited to cook a three course Christmas dinner for my whole family this year! ",
+        "n_humans_sarcastic": 3,
+        "score_rule": 0.0,
+        "score_tfidf": 0.4621773685252316,
+        "score_roberta": 0.0201452393084764
+      }
+    ],
+    "false_positive_by_all": [
+      {
+        "id": "test-00485",
+        "text": "I nominate this numb nut to have his citizenship revoked. You??",
+        "n_humans_sarcastic": 2,
+        "score_rule": 1.0,
+        "score_tfidf": 0.5471055427043265,
+        "score_roberta": 0.9813304543495178
+      },
+      {
+        "id": "test-01227",
+        "text": "The only major party that opposes the ridiculous covid measures is the \u2026\u2026\u2026\u2026\u2026.? I\u2019ll give you a clue it isn\u2019t Labour, Lib Dems, SNP, Plaid, etc",
+        "n_humans_sarcastic": 2,
+        "score_rule": 2.0,
+        "score_tfidf": 0.505351883813303,
+        "score_roberta": 0.5134149193763733
+      },
+      {
+        "id": "test-01200",
+        "text": "Beyond stressed about tomorrow for clients cancelling on the day, I really can\u2019t afford another Christmas period not working cause the government have decided to jump the gun and shut us down \ud83d\ude22",
+        "n_humans_sarcastic": 0,
+        "score_rule": 1.0,
+        "score_tfidf": 0.6863371353800615,
+        "score_roberta": 0.9693511724472046
+      },
+      {
+        "id": "test-00430",
+        "text": "Tell people that most likely it will end up being burnt in an existing or planned incinerator \u2026 \ud83d\udd25",
+        "n_humans_sarcastic": 1,
+        "score_rule": 1.0,
+        "score_tfidf": 0.5674525473675346,
+        "score_roberta": 0.8856245875358582
+      },
+      {
+        "id": "test-01047",
+        "text": "You must have a certain level of bothered\u2026 to attend the gym with a full face of make up???",
+        "n_humans_sarcastic": 3,
+        "score_rule": 1.0,
+        "score_tfidf": 0.6181477428610933,
+        "score_roberta": 0.5993046760559082
+      },
+      {
+        "id": "test-00231",
+        "text": "Wow that\u2019s mad I only realised he had one arm at the end of the video \ud83e\udd23\ud83d\ude05\ud83d\ude2d",
+        "n_humans_sarcastic": 1,
+        "score_rule": 2.0,
+        "score_tfidf": 0.5329031199560936,
+        "score_roberta": 0.9833659529685974
+      },
+      {
+        "id": "test-00469",
+        "text": "He bottled throwing the headband on the floor again \ud83d\ude02",
+        "n_humans_sarcastic": 2,
+        "score_rule": 1.0,
+        "score_tfidf": 0.5177399150609856,
+        "score_roberta": 0.978183925151825
+      },
+      {
+        "id": "test-01354",
+        "text": "Lucky I\u2019m not going to that then\u2026",
+        "n_humans_sarcastic": 3,
+        "score_rule": 1.0,
+        "score_tfidf": 0.5529243761768619,
+        "score_roberta": 0.9919827580451964
+      }
+    ]
+  },
+  "rephrase_failures": {
+    "models": [
+      "rule",
+      "tfidf",
+      "roberta"
+    ],
+    "n_all_wrong": 24,
+    "n_pairs": 200,
+    "examples": [
+      {
+        "pair_id": "taskC-065",
+        "sarcastic": "What a \u2018saint\u2019 Harry is - laying into his father for receiving donations by a Saudi billionaire, when Harry did exactly the same thing with Sentebale, and we\u2019ve all seen Megs wear earrings that were a gift from another controversial Saudi billionaire. Hypocrisy at its finest, ladies and gents!",
+        "rephrase": "Bizarre how Harry is laying into his father for receiving donations by a Saudi billionaire, when Harry did exactly the same thing with Sentebale - and we\u2019ve all seen Megs wear earrings that were a gift from another controversial Saudi billionaire. Hypocrisy at its finest, ladies and gents!",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-125",
+        "sarcastic": "Boris johnson must host the best parties",
+        "rephrase": "is unfair that boris johnson held a party while families went without seeing their dying relatives.",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-001",
+        "sarcastic": "Anthony Taylor is such a fair referee, I wish he was put in charge of more chelsea matches",
+        "rephrase": "I hope Anthony Taylor is never put in charge of a Chelsea match again",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-151",
+        "sarcastic": "I think we might want to worry a little more about the risks posed by the Omicron variant than fretting over a Zoom quiz that took place a year ago.  Just a thought.",
+        "rephrase": "Omicron seems to be a big threat, I think we should drop inquiries into last years parties and focus on this instead.",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-091",
+        "sarcastic": "Politicians are so honest it melts my heart",
+        "rephrase": "Politicians are nothing more than a corrupt, vile, self-serving wastes of thieves with a contempt for the electorate they purport to serve.",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-079",
+        "sarcastic": "Biden is a great President like none other we have had",
+        "rephrase": "Biden's ratings take another hit.",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-099",
+        "sarcastic": "Sometimes I lay in bed and think about how today will be the day I make my life better. Exercise, drinking water, eating healthy. Then I wake up. ",
+        "rephrase": "I often dream about making my life better, by eating healthy, drinking water and exercising. ",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-002",
+        "sarcastic": "What a glorious weather today ",
+        "rephrase": "the weather is gloomy, just raining and dull. ",
+        "human_correct": true
+      }
+    ]
+  }
+}
