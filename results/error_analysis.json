@@ -1,0 +1,406 @@
+{
+  "models": [
+    "rule",
+    "tfidf"
+  ],
+  "overlap": {
+    "n_sarcastic": 200,
+    "sarcastic_caught_by_exactly": {
+      "none": 39,
+      "rule": 73,
+      "tfidf": 22,
+      "rule + tfidf": 66
+    },
+    "n_non_sarcastic": 1200,
+    "false_positive_by_all": 147,
+    "false_positive_by_none": 431
+  },
+  "by_human_difficulty": [
+    {
+      "bucket": "easy (3-5 of 5 humans)",
+      "n": 161,
+      "recall_rule": 0.7453416149068323,
+      "recall_tfidf": 0.4968944099378882
+    },
+    {
+      "bucket": "hard (0-2 of 5 humans)",
+      "n": 39,
+      "recall_rule": 0.48717948717948717,
+      "recall_tfidf": 0.20512820512820512
+    }
+  ],
+  "by_length": [
+    {
+      "words": "0-9",
+      "n_sarcastic": 14,
+      "n_non_sarcastic": 345,
+      "recall_rule": 0.5714285714285714,
+      "fpr_rule": 0.40869565217391307,
+      "recall_tfidf": 0.42857142857142855,
+      "fpr_tfidf": 0.2811594202898551
+    },
+    {
+      "words": "10-19",
+      "n_sarcastic": 84,
+      "n_non_sarcastic": 559,
+      "recall_rule": 0.5952380952380952,
+      "fpr_rule": 0.481216457960644,
+      "recall_tfidf": 0.4642857142857143,
+      "fpr_tfidf": 0.2737030411449016
+    },
+    {
+      "words": "20-29",
+      "n_sarcastic": 61,
+      "n_non_sarcastic": 222,
+      "recall_rule": 0.819672131147541,
+      "fpr_rule": 0.5585585585585585,
+      "recall_tfidf": 0.47540983606557374,
+      "fpr_tfidf": 0.2882882882882883
+    },
+    {
+      "words": "30+",
+      "n_sarcastic": 41,
+      "n_non_sarcastic": 74,
+      "recall_rule": 0.7560975609756098,
+      "fpr_rule": 0.7162162162162162,
+      "recall_tfidf": 0.34146341463414637,
+      "fpr_tfidf": 0.20270270270270271
+    }
+  ],
+  "rule_cues": [
+    {
+      "cue": "sentiment_contrast",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.205,
+      "fires_on_non_sarcastic": 0.12166666666666667,
+      "precision_when_fired": 0.2192513368983957
+    },
+    {
+      "cue": "intensifier",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.37,
+      "fires_on_non_sarcastic": 0.15916666666666668,
+      "precision_when_fired": 0.2792452830188679
+    },
+    {
+      "cue": "exaggeration",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.17,
+      "fires_on_non_sarcastic": 0.09833333333333333,
+      "precision_when_fired": 0.2236842105263158
+    },
+    {
+      "cue": "interjection",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.11,
+      "fires_on_non_sarcastic": 0.020833333333333332,
+      "precision_when_fired": 0.46808510638297873
+    },
+    {
+      "cue": "punctuation",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.165,
+      "fires_on_non_sarcastic": 0.10916666666666666,
+      "precision_when_fired": 0.20121951219512196
+    },
+    {
+      "cue": "all_caps",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.16,
+      "fires_on_non_sarcastic": 0.11333333333333333,
+      "precision_when_fired": 0.19047619047619047
+    },
+    {
+      "cue": "quotes",
+      "weight": 0.0,
+      "fires_on_sarcastic": 0.04,
+      "fires_on_non_sarcastic": 0.0275,
+      "precision_when_fired": 0.1951219512195122
+    },
+    {
+      "cue": "emoji",
+      "weight": 1.0,
+      "fires_on_sarcastic": 0.045,
+      "fires_on_non_sarcastic": 0.02,
+      "precision_when_fired": 0.2727272727272727
+    }
+  ],
+  "tfidf_top_features": {
+    "sarcastic": [
+      [
+        "love",
+        1.7895
+      ],
+      [
+        "fun",
+        1.5884
+      ],
+      [
+        "wow",
+        1.4004
+      ],
+      [
+        "oh",
+        1.4004
+      ],
+      [
+        "wait",
+        1.3628
+      ],
+      [
+        "nice",
+        1.2449
+      ],
+      [
+        "dying",
+        1.233
+      ],
+      [
+        "you",
+        1.1569
+      ],
+      [
+        "cool",
+        1.1548
+      ],
+      [
+        "lol",
+        1.1046
+      ],
+      [
+        "should",
+        1.0872
+      ],
+      [
+        "love it",
+        1.086
+      ]
+    ],
+    "non_sarcastic": [
+      [
+        "url",
+        -2.7765
+      ],
+      [
+        "want",
+        -1.5262
+      ],
+      [
+        "please",
+        -1.1681
+      ],
+      [
+        "new",
+        -1.1293
+      ],
+      [
+        "there",
+        -1.0763
+      ],
+      [
+        "want to",
+        -1.0589
+      ],
+      [
+        "them",
+        -1.0351
+      ],
+      [
+        "why",
+        -0.9575
+      ],
+      [
+        "since",
+        -0.9068
+      ],
+      [
+        "was",
+        -0.9059
+      ],
+      [
+        "other",
+        -0.9026
+      ],
+      [
+        "listen",
+        -0.8758
+      ]
+    ]
+  },
+  "examples": {
+    "missed_by_all": [
+      {
+        "id": "test-01226",
+        "text": "Wonderful human population and their caring nature to animals to continue to drink their milk and eat them day in day out!",
+        "n_humans_sarcastic": 5,
+        "score_rule": 0.0,
+        "score_tfidf": 0.4147896538410775
+      },
+      {
+        "id": "test-01290",
+        "text": "Masks work, that's why we don't have to wear them in pubs but do in shops!",
+        "n_humans_sarcastic": 5,
+        "score_rule": 0.0,
+        "score_tfidf": 0.3804661984481345
+      },
+      {
+        "id": "test-00180",
+        "text": "Boris Johnson is a great leader and all his team stick to the covid rules rules",
+        "n_humans_sarcastic": 4,
+        "score_rule": 0.0,
+        "score_tfidf": 0.4331254135695214
+      },
+      {
+        "id": "test-00507",
+        "text": "I am sorry, I forgot, I only exist when you need something!",
+        "n_humans_sarcastic": 4,
+        "score_rule": 0.0,
+        "score_tfidf": 0.3696013835434155
+      },
+      {
+        "id": "test-01128",
+        "text": "Boris Johnson is not a clown. The conservative party is not corrupt.",
+        "n_humans_sarcastic": 1,
+        "score_rule": 0.0,
+        "score_tfidf": 0.4246400126891657
+      },
+      {
+        "id": "test-01000",
+        "text": "I wanted to stock up on office supplies at Tesco but all I could find in the aisle was wine",
+        "n_humans_sarcastic": 1,
+        "score_rule": 0.0,
+        "score_tfidf": 0.4639044959099809
+      },
+      {
+        "id": "test-00244",
+        "text": "You look fantastic in that new dress.  It shows off your figure.",
+        "n_humans_sarcastic": 0,
+        "score_rule": 0.0,
+        "score_tfidf": 0.4269446562413376
+      },
+      {
+        "id": "test-01025",
+        "text": "I am just loving life in Covid times. Long may it last!",
+        "n_humans_sarcastic": 3,
+        "score_rule": 0.0,
+        "score_tfidf": 0.392584190836414
+      }
+    ],
+    "false_positive_by_all": [
+      {
+        "id": "test-01112",
+        "text": "is unfair that boris johnson held a party while families went without seeing their dying relatives.",
+        "n_humans_sarcastic": 0,
+        "score_rule": 1.0,
+        "score_tfidf": 0.5837380654094244
+      },
+      {
+        "id": "test-00526",
+        "text": "It's a small thing, I have used Twitter for a while.\n\nNever had  blue tick, or anything else granted me.\n\nSomeone must know.\n\nPlease ?",
+        "n_humans_sarcastic": 0,
+        "score_rule": 1.0,
+        "score_tfidf": 0.5369225468299631
+      },
+      {
+        "id": "test-01289",
+        "text": "Oh dear.  Didn't see this coming.... but we did.",
+        "n_humans_sarcastic": 2,
+        "score_rule": 1.0,
+        "score_tfidf": 0.5540046195310401
+      },
+      {
+        "id": "test-00239",
+        "text": "Aww yis - very cool to be on this list of awesome people!",
+        "n_humans_sarcastic": 1,
+        "score_rule": 1.0,
+        "score_tfidf": 0.5663127912129647
+      },
+      {
+        "id": "test-00914",
+        "text": "When you hear Mike Dean is on VAR you know what happens next. He tried desperately to cancel our shout for a penalty.",
+        "n_humans_sarcastic": 3,
+        "score_rule": 1.0,
+        "score_tfidf": 0.6353823241616465
+      },
+      {
+        "id": "test-00144",
+        "text": "Magpies NEVER give up \u26ab\u26aa,\n\nEspecially against 12 \ud83d\udc40",
+        "n_humans_sarcastic": 3,
+        "score_rule": 2.0,
+        "score_tfidf": 0.5012368474641463
+      },
+      {
+        "id": "test-00692",
+        "text": "It's really annoying how often the travel requirements/covid restrictions are changing. I'm really stressed that the government have now introduced an additional 2 tests for travelers just before my trip to Paris!",
+        "n_humans_sarcastic": 0,
+        "score_rule": 1.0,
+        "score_tfidf": 0.5201264821839063
+      },
+      {
+        "id": "test-00345",
+        "text": "And when he leaves, don't bring him to United \ud83d\udc4d \nDon't forget to have an auction for Pogba too",
+        "n_humans_sarcastic": 2,
+        "score_rule": 1.0,
+        "score_tfidf": 0.5886814298136873
+      }
+    ]
+  },
+  "rephrase_failures": {
+    "models": [
+      "rule",
+      "tfidf"
+    ],
+    "n_all_wrong": 46,
+    "n_pairs": 200,
+    "examples": [
+      {
+        "pair_id": "taskC-168",
+        "sarcastic": "I see ITV have new drama starting next week think it's about a police detective with personal problems that i'll make change then.",
+        "rephrase": "I see itv are starting a new crime drama next week. It doesn't look very original.",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-108",
+        "sarcastic": "I think Boris Johnson deserves his parties after the great job he does for the country these past few years",
+        "rephrase": "So Boris has made a hash of Brexit, let 150,000 people die and lied through his teeth but still thinks he deserves a boozy bash! Nothing surprises me about him any more sadly.",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-112",
+        "sarcastic": "such a good morning, computer froze, update then crashed my laptop, just spilt a cup of coffee. Can the week honestly get any better than this!!",
+        "rephrase": "Such a bad start to the day - laptop is on the blink & i've just spilt a full cup of coffee. Get me to five o'clock ASAP",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-198",
+        "sarcastic": "Thanks Boris Johnson for restricting travel abroad (again) due to the new virus strain and your concern for the public health. I heard next week your banning fast food beacuse thats just as dangerous right?",
+        "rephrase": "The reasoning behind the tightening of travel restrictions in the UK is flawed - If the goverment had real concern for the public health fast food would have been banned years ago.",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-151",
+        "sarcastic": "I think we might want to worry a little more about the risks posed by the Omicron variant than fretting over a Zoom quiz that took place a year ago.  Just a thought.",
+        "rephrase": "Omicron seems to be a big threat, I think we should drop inquiries into last years parties and focus on this instead.",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-184",
+        "sarcastic": "Disappointed at Boris, no cheese or wine visible at last nights announcement, not even a party hat in sight",
+        "rephrase": "Is the PM aware of any party's in the background while making his announcement",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-010",
+        "sarcastic": "can\u2019t believe the covid vaccine made me lose a limb. i thought being tracked was the only side effect ",
+        "rephrase": "can\u2019t believe people think the covid vaccine will plant a tracker inside you. it\u2019s for the benefit of your health and nothing else.",
+        "human_correct": true
+      },
+      {
+        "pair_id": "taskC-057",
+        "sarcastic": "Just loving the weather, t-shirt and shorts sort of day. Not.",
+        "rephrase": "The weather continues to be horrible, typical winter weather, dark, wet and cold.",
+        "human_correct": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "val": {
+    "rule": {
+      "overall": {
+        "n_pairs": 129,
+        "sarcastic_flagged": 0.5968992248062015,
+        "rephrase_flagged": 0.4263565891472868,
+        "flip_rate": 0.31007751937984496,
+        "pairwise_accuracy": 0.5930232558139535,
+        "mean_score_drop": 0.3488372093023256
+      }
+    },
+    "tfidf": {
+      "overall": {
+        "n_pairs": 129,
+        "sarcastic_flagged": 0.3643410852713178,
+        "rephrase_flagged": 0.27906976744186046,
+        "flip_rate": 0.21705426356589147,
+        "pairwise_accuracy": 0.5038759689922481,
+        "mean_score_drop": 0.025119673809195844
+      }
+    }
+  },
+  "test": {
+    "human": {
+      "pairwise_accuracy": 0.97
+    },
+    "rule": {
+      "overall": {
+        "n_pairs": 200,
+        "sarcastic_flagged": 0.64,
+        "rephrase_flagged": 0.5,
+        "flip_rate": 0.28,
+        "pairwise_accuracy": 0.63,
+        "mean_score_drop": 0.425
+      },
+      "human_correct": {
+        "n_pairs": 194,
+        "sarcastic_flagged": 0.6443298969072165,
+        "rephrase_flagged": 0.4896907216494845,
+        "flip_rate": 0.28350515463917525,
+        "pairwise_accuracy": 0.634020618556701,
+        "mean_score_drop": 0.44329896907216493
+      },
+      "human_wrong": {
+        "n_pairs": 6,
+        "sarcastic_flagged": 0.5,
+        "rephrase_flagged": 0.8333333333333334,
+        "flip_rate": 0.16666666666666666,
+        "pairwise_accuracy": 0.5,
+        "mean_score_drop": -0.16666666666666666
+      }
+    },
+    "tfidf": {
+      "overall": {
+        "n_pairs": 200,
+        "sarcastic_flagged": 0.435,
+        "rephrase_flagged": 0.375,
+        "flip_rate": 0.22,
+        "pairwise_accuracy": 0.5575,
+        "mean_score_drop": 0.03737675568035957
+      },
+      "human_correct": {
+        "n_pairs": 194,
+        "sarcastic_flagged": 0.4381443298969072,
+        "rephrase_flagged": 0.3865979381443299,
+        "flip_rate": 0.21649484536082475,
+        "pairwise_accuracy": 0.5515463917525774,
+        "mean_score_drop": 0.03596211317350285
+      },
+      "human_wrong": {
+        "n_pairs": 6,
+        "sarcastic_flagged": 0.3333333333333333,
+        "rephrase_flagged": 0.0,
+        "flip_rate": 0.3333333333333333,
+        "pairwise_accuracy": 0.75,
+        "mean_score_drop": 0.0831168634020603
+      }
+    }
+  }
+}

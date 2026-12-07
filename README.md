@@ -17,10 +17,10 @@ with human annotators, and error analysis.
 **Primary metric:** F1 on the sarcastic class (`f1_score(..., average="binary", pos_label=1)`),
 as defined by the shared task. We also report precision, recall, accuracy and the confusion matrix.
 
-> **Status:** the scaffold, EDA notebook, data pipeline (`src/data.py`), shared evaluation
-> (`src/evaluate.py`), the majority-class and always-sarcastic baselines, the rule-based model
-> and TF-IDF + LR are done. Fine-tuned RoBERTa, the experiments and the analysis scripts are still to come, and this
-> README is updated as each one lands.
+> **Status:** all code is in place: data pipeline, shared evaluation, baselines, rule-based,
+> TF-IDF + LR, fine-tuned RoBERTa (`src/models/roberta.py`), the rephrasing experiment, the
+> human comparison, error analysis, the results table and the figures. RoBERTa's results are
+> pending its first full training run, which needs a GPU (`notebooks/02_roberta_colab.ipynb`).
 
 ## Setup
 
@@ -42,8 +42,23 @@ python3.12 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 ```
 
-On **Google Colab**, use the RoBERTa notebook (added together with the RoBERTa model).
-It installs everything except `torch`, which Colab already provides.
+On **Google Colab**, use `notebooks/02_roberta_colab.ipynb`. It clones the repo, installs everything
+except `torch` (Colab already provides it), trains and evaluates RoBERTa, reruns the experiments and
+analysis, and downloads `results.zip` for you to copy into `results/` and commit. Fine-tuning RoBERTa
+needs a GPU in practice: on an 8 GB Mac with MPS it swaps and an epoch takes far too long.
+
+**If the repo lives in an iCloud-synced folder** (e.g. Desktop or Documents with iCloud Drive on),
+macOS can evict files from `.venv/` and `checkpoints/` to the cloud, and Python then hangs while
+importing them. Keep those two out of iCloud with a `.nosync` folder and a symlink (both names are
+gitignored):
+
+```bash
+python3.12 -m venv .venv.nosync && ln -s .venv.nosync .venv
+mkdir checkpoints.nosync && ln -s checkpoints.nosync checkpoints
+```
+
+If Hugging Face downloads stall at 0% CPU, set `HF_HUB_DISABLE_XET=1` for the first download of
+`roberta-base`.
 
 ## Data
 
@@ -114,13 +129,17 @@ has the same split.
 | `src/evaluate.py` | Metrics, timing, results/predictions writer |
 | `src/run.py` | Entry point: `python -m src.run --model ... --split ...` |
 | `src/utils.py` | Config loading, seeding, logging, device selection |
-| `src/experiments/` | `rephrase.py`, `human_comparison.py` |
-| `src/analysis/` | `plots.py`, `results_table.py` |
+| `src/experiments/rephrase.py` | Rephrasing experiment: sarcastic tweet vs. the author's non-sarcastic rephrase |
+| `src/experiments/human_comparison.py` | Model errors vs. the 5 third-party annotators per test tweet |
+| `src/analysis/results_table.py` | One Markdown/LaTeX table of metrics + efficiency for the report |
+| `src/analysis/plots.py` | Report figures, written to `results/figures/` |
+| `src/analysis/error_analysis.py` | Error overlap, cue/length/difficulty breakdowns and examples, written to `results/error_analysis.md` |
 | `configs/base.yaml` | Seed, paths, split size |
-| `notebooks/` | `01_eda.ipynb`: exploratory data analysis (read-only on `data/raw/`) |
+| `notebooks/` | `01_eda.ipynb`: exploratory data analysis (read-only on `data/raw/`); `02_roberta_colab.ipynb`: RoBERTa + everything downstream on a Colab GPU |
+| `report/final_report.md` | Draft final report (numbers from `results/`) |
 | `tests/` | pytest suite |
 | `data/raw/`, `data/processed/` | Dataset and our fixed split (committed) |
-| `results/` | Metrics JSON + prediction CSVs per model/split (committed) |
+| `results/` | Metrics JSON + prediction CSVs per model/split, experiment JSONs, `figures/`, `error_analysis.md` (committed) |
 | `checkpoints/` | Saved models, local only (gitignored) |
 
 ### How the pieces fit
@@ -153,21 +172,21 @@ To add a model: subclass `SarcasmModel`, add one line to the registry, and add `
 
 ## Reproducing results
 
-Everything below works now except the RoBERTa and results-table commands, which start working
-when those land:
-
 ```bash
 python -m src.data                                # build data/processed/ splits + stats
-python -m src.run --model majority --split val
-python -m src.run --model majority --split test
-python -m src.run --model always_sarcastic --split val
-python -m src.run --model always_sarcastic --split test
-python -m src.run --model rule   --split val
-python -m src.run --model tfidf  --split val
-python -m src.run --model roberta --split val
-python -m src.run --model <name> --split test     # once per final config
-python -m src.analysis.results_table
+for m in majority always_sarcastic rule tfidf roberta; do
+  python -m src.run --model $m --split val        # fit, tune on val, save to checkpoints/
+  python -m src.run --model $m --split test       # load the saved model, evaluate once on test
+done
+python -m src.experiments.rephrase                # -> results/rephrase.json, results/rephrase/
+python -m src.experiments.human_comparison        # -> results/human_comparison.json
+python -m src.analysis.error_analysis             # -> results/error_analysis.{md,json}
+python -m src.analysis.plots                      # -> results/figures/*.png
+python -m src.analysis.results_table              # print the table (--format latex for the report)
 ```
+
+RoBERTa needs a GPU in practice; `notebooks/02_roberta_colab.ipynb` runs this whole block on Colab.
+The experiments and analysis skip any model that has no checkpoint or predictions yet.
 
 Each run writes two files to `results/<model>/`:
 - `<split>.json` holds the metrics (F1 with a bootstrap 95% CI, precision and recall for the
@@ -183,7 +202,8 @@ Test-set results (official test, 1,400 tweets, 14.3% sarcastic):
 | Always sarcastic | 0.399 | 0.250 | [0.222, 0.278] | 0.143 | 1.000 | 0.143 | 0.500 |
 | Rule-based cues (weights + threshold tuned on val) | 0.370 | 0.300 | [0.262, 0.338] | 0.191 | 0.695 | 0.537 | 0.654 |
 | TF-IDF + LR (C=1, balanced, threshold 0.5) | 0.360 | 0.285 | [0.239, 0.329] | 0.211 | 0.440 | 0.685 | 0.620 |
-| Human majority vote (from the EDA notebook) | – | 0.613 | – | – | – | – | – |
+| RoBERTa-base | pending | pending | | | | | |
+| Human majority vote (5 annotators) | – | 0.613 | [0.562, 0.656] | 0.495 | 0.805 | 0.855 | 0.906 |
 
 Each `results/<model>/<split>.json` also has PR-AUC and its chance level (the share of
 sarcastic texts). The F1 CI is a 1,000-resample bootstrap over test texts, seeded from
@@ -202,6 +222,36 @@ everything already gives F1 0.40, so a threshold tuned for val F1 flags too much
 TF-IDF's threshold on val (it picked 0.40) raised val F1 to 0.443 but lowered test F1 to 0.272.
 So TF-IDF keeps a fixed 0.5 threshold, and `class_weight="balanced"` handles the imbalance (see
 `configs/tfidf.yaml` to rerun that ablation).
+
+### Robustness experiments (rule-based and TF-IDF; RoBERTa pending)
+
+**Rephrasing** (`results/rephrase.json`). Each sarcastic tweet is paired with its author's
+non-sarcastic rephrase of the same meaning: 129 pairs from val, 200 Task C pairs from test.
+*Pairwise accuracy* is the share of pairs where the tweet scores higher than its rephrase
+(0.5 = chance; ties count half). It needs no threshold.
+
+| Model | val pairwise acc. | test pairwise acc. | test: tweet flagged | test: rephrase flagged |
+|---|---|---|---|---|
+| Rule-based | 0.593 | 0.630 | 0.640 | 0.500 |
+| TF-IDF + LR | 0.504 | 0.558 | 0.435 | 0.375 |
+| Humans (Task C majority) | – | 0.970 | – | – |
+
+Both models flag a large share of the plain rephrasings too. TF-IDF is near chance at telling
+a tweet from its rephrase, which fits a model that keys on topic words shared by both texts.
+
+**Human difficulty** (`results/human_comparison.json`). Of the 200 sarcastic test tweets, 161 were
+recognized by at least 3 of 5 annotators ("easy") and 39 were not ("hard").
+
+| Model | recall, easy | recall, hard | Cohen's κ with human majority |
+|---|---|---|---|
+| Rule-based | 0.745 | 0.487 | 0.099 |
+| TF-IDF + LR | 0.497 | 0.205 | 0.150 |
+
+Both models lose most on the tweets humans also miss, but they agree with humans only slightly
+overall (κ < 0.2). `results/error_analysis.md` has the error overlap, per-cue precision,
+length breakdown and examples; `results/figures/` has the plots.
+
+The draft final report is `report/final_report.md`; its `[TODO: RoBERTa]` gaps are filled after the Colab run.
 
 ### Experimental protocol
 
