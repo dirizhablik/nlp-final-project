@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import logging
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -27,7 +28,8 @@ from src.utils import load_config, project_path, setup_logging
 
 logger = logging.getLogger(__name__)
 
-MODELS: tuple[str, ...] = ("rule", "tfidf", "roberta")  # the baselines ignore the text
+# The baselines ignore the text. Extra-seed runs (roberta_seed1, ...) are found in checkpoints/.
+MODELS: tuple[str, ...] = ("rule", "tfidf", "tfidf_aug", "roberta", "roberta_aug")
 
 
 def load_pairs(split: str, config: dict[str, Any]) -> pd.DataFrame:
@@ -112,6 +114,16 @@ def flip_rate(model: SarcasmModel, pairs: pd.DataFrame) -> dict[str, Any]:
     return result
 
 
+def runs(checkpoints_dir: Path) -> list[tuple[str, str]]:
+    """(model, run) for each model in MODELS and each of its extra-seed runs."""
+    out = []
+    for name in MODELS:
+        out.append((name, name))
+        seeded = sorted(checkpoints_dir.glob(f"{name}_seed*"), key=lambda d: d.name)
+        out += [(name, d.name) for d in seeded if d.name.removeprefix(f"{name}_seed").isdigit()]
+    return out
+
+
 def main() -> None:
     setup_logging()
     base = load_config()
@@ -123,18 +135,19 @@ def main() -> None:
         out[split] = {}
         if "human_correct" in pairs:
             out[split]["human"] = {"pairwise_accuracy": float(pairs["human_correct"].mean())}
-        for name in MODELS:
+        for name, run in runs(project_path(base, "checkpoints_dir")):
             try:
-                model = load_trained_model(name, load_config(name))
+                model = load_trained_model(name, load_config(name), run)
             except FileNotFoundError as err:
-                logger.warning("skipping %s: %s", name, err)
+                logger.warning("skipping %s: %s", run, err)
                 continue
             res = flip_rate(model, pairs)
+            del model  # free GPU memory before loading the next RoBERTa
             scores = res.pop("scores")
-            pairs[f"{name}_sarcastic_score"] = scores["sarcastic"]
-            pairs[f"{name}_rephrase_score"] = scores["rephrase"]
-            out[split][name] = res
-            logger.info("%s %-7s %s", split, name, res["overall"])
+            pairs[f"{run}_sarcastic_score"] = scores["sarcastic"]
+            pairs[f"{run}_rephrase_score"] = scores["rephrase"]
+            out[split][run] = res
+            logger.info("%s %-12s %s", split, run, res["overall"])
         pairs.to_csv(results_dir / "rephrase" / f"{split}_pairs.csv", index=False)
     path = results_dir / "rephrase.json"
     path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")

@@ -27,7 +27,7 @@ from src.utils import load_config, project_path, setup_logging
 
 logger = logging.getLogger(__name__)
 
-MODELS: tuple[str, ...] = ("rule", "tfidf", "roberta")
+MODELS: tuple[str, ...] = ("rule", "tfidf", "tfidf_aug", "roberta", "roberta_aug")
 MAJORITY = 3  # of 5 annotators
 
 

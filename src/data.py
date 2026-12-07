@@ -4,8 +4,10 @@ Run ``python -m src.data`` once to write data/processed/{train,val,test}.csv and
 stats.json. Every model reads those files through ``load_splits``.
 
 Schema: ``id`` (str), ``text`` (str), ``label`` (int, 1 = sarcastic), and
-``rephrase`` (str, sarcastic train/val rows only, "" otherwise). ``rephrase`` must
-never be used as a training input; it is kept only for the rephrasing experiment.
+``rephrase`` (str, sarcastic train/val rows only, "" otherwise). ``rephrase`` is not a
+training input, except for the ``*_aug`` models, which add the *train* rephrases as extra
+non-sarcastic rows via ``with_rephrases``. Val rephrases are kept for the rephrasing
+experiment and never trained on.
 
 The cleaning decisions are motivated in notebooks/01_eda.ipynb (section 12).
 """
@@ -205,6 +207,20 @@ def _describe(values: pd.Series, labels: pd.Series) -> dict[str, dict[str, float
         name: {"mean": round(float(v.mean()), 1), "median": float(v.median()), "max": int(v.max())}
         for name, v in out.items()
     }
+
+
+def with_rephrases(train: pd.DataFrame) -> pd.DataFrame:
+    """``train`` plus each author rephrase as an extra non-sarcastic row (the ``*_aug`` models).
+
+    A rephrase says what its sarcastic tweet means, without the sarcasm, so the two form
+    a minimal pair. Only train rows are used, so val/test rephrases stay unseen; the one
+    exception is the rephrase "No.", which occurs in both train and val.
+    """
+    src = train[train["rephrase"] != ""]
+    extra = pd.DataFrame(
+        {"id": src["id"] + "-rephrase", "text": src["rephrase"], "label": 0, "rephrase": ""}
+    )
+    return pd.concat([train, extra], ignore_index=True)
 
 
 # --- I/O -------------------------------------------------------------------

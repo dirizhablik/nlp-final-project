@@ -27,15 +27,22 @@ from src.utils import load_config, project_path, setup_logging  # noqa: E402
 logger = logging.getLogger(__name__)
 
 MODELS: tuple[str, ...] = ("rule", "tfidf", "roberta")
+# The rephrase-augmented variants share their base model's color and are drawn hatched,
+# dashed or hollow (composite encoding), so five series still use three hues.
+ALL_MODELS: tuple[str, ...] = ("rule", "tfidf", "tfidf_aug", "roberta", "roberta_aug")
+VARIANTS = frozenset({"tfidf_aug", "roberta_aug"})
 LABELS = {
     "majority": "Majority class",
     "always_sarcastic": "Always sarcastic",
     "rule": "Rule-based",
     "tfidf": "TF-IDF + LR",
     "roberta": "RoBERTa",
+    "tfidf_aug": "TF-IDF + rephrases",
+    "roberta_aug": "RoBERTa + rephrases",
 }
 # Slots 1-3 of the reference categorical palette (validated for all pairs).
 COLORS = {"rule": "#257de0", "tfidf": "#f47230", "roberta": "#00b894"}
+COLORS |= {"tfidf_aug": COLORS["tfidf"], "roberta_aug": COLORS["roberta"]}
 GRAY, TEXT, TEXT_2, GRID = "#9c9c9c", "#191919", "#666666", "#e6e6e6"
 SEQUENTIAL = LinearSegmentedColormap.from_list("blue", ["#f4f8fd", "#257de0", "#0b3d78"])
 
@@ -67,8 +74,8 @@ def _load(results_dir: Path, model: str, split: str = "test") -> dict[str, Any] 
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def _available(results_dir: Path) -> list[str]:
-    return [m for m in MODELS if (results_dir / m / "test.json").exists()]
+def _available(results_dir: Path, models: tuple[str, ...] = MODELS) -> list[str]:
+    return [m for m in models if (results_dir / m / "test.json").exists()]
 
 
 def _save(fig: plt.Figure, out_dir: Path, name: str) -> Path:
@@ -85,9 +92,25 @@ def _grouped_bars(ax: plt.Axes, groups: int, series: dict[str, list[float]]) -> 
     width = 0.8 / len(series)
     for k, (name, values) in enumerate(series.items()):
         pos = np.arange(groups) - 0.4 + width * (k + 0.5)
-        ax.bar(pos, values, width - 0.03, color=COLORS[name], label=LABELS[name])
-        for px, v in zip(pos, values, strict=True):
-            ax.text(px, v + 0.01, f"{v:.2f}", ha="center", va="bottom", fontsize=7, color=TEXT)
+        ax.bar(
+            pos,
+            values,
+            width - 0.03,
+            color=COLORS[name],
+            hatch="////" if name in VARIANTS else None,
+            edgecolor="white",
+            linewidth=0,
+            label=LABELS[name],
+        )
+        if len(series) <= 3:  # more labels collide; the exact values are in the tables
+            for px, v in zip(pos, values, strict=True):
+                ax.text(px, v + 0.01, f"{v:.2f}", ha="center", va="bottom", fontsize=7, color=TEXT)
+
+
+def _figure_legend(fig: plt.Figure, ax: plt.Axes, n: int) -> None:
+    """One legend row above all panels, so it never covers data."""
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncols=n)
 
 
 def plot_confusion_matrices(results_dir: Path, out_dir: Path) -> Path:
@@ -115,8 +138,8 @@ def plot_confusion_matrices(results_dir: Path, out_dir: Path) -> Path:
 
 def plot_metric_comparison(results_dir: Path, out_dir: Path) -> Path:
     """Left: test F1 (sarcastic) with 95% CI for every model. Right: other metrics."""
-    everyone = [m for m in ("majority", "always_sarcastic", *MODELS) if _load(results_dir, m)]
-    models = _available(results_dir)
+    everyone = [m for m in ("majority", "always_sarcastic", *ALL_MODELS) if _load(results_dir, m)]
+    models = _available(results_dir, ALL_MODELS)
     fig, (left, right) = plt.subplots(
         1, 2, figsize=(10, 3.4), gridspec_kw={"width_ratios": [1, 1.5]}
     )
@@ -125,7 +148,17 @@ def plot_metric_comparison(results_dir: Path, out_dir: Path) -> Path:
         lo, hi = m["f1_sarcastic_ci95"]
         color = COLORS.get(name, GRAY)
         left.plot([lo, hi], [y, y], color=color, linewidth=2, solid_capstyle="round")
-        left.plot(m["f1_sarcastic"], y, "o", color=color, markersize=8, mec="white", mew=1.5)
+        hollow = name in VARIANTS
+        left.plot(
+            m["f1_sarcastic"],
+            y,
+            "o",
+            color=color,
+            markersize=8,
+            mfc="white" if hollow else color,
+            mec=color if hollow else "white",
+            mew=2 if hollow else 1.5,
+        )
         left.text(hi + 0.012, y, f"{m['f1_sarcastic']:.3f}", va="center", color=TEXT)
     human = results_dir / "human_comparison.json"
     if human.exists():
@@ -153,7 +186,7 @@ def plot_metric_comparison(results_dir: Path, out_dir: Path) -> Path:
     )
     right.set_xticks(range(len(keys)), list(keys.values()))
     right.set_ylim(0, 1)
-    right.legend(loc="upper left", ncols=len(models))
+    _figure_legend(fig, right, len(models))
     right.set_title("Other test metrics (ROC-AUC chance = 0.5)")
     return _save(fig, out_dir, "metric_comparison")
 
@@ -193,7 +226,7 @@ def plot_human_agreement(results_dir: Path, out_dir: Path) -> Path | None:
     if not path.exists():
         return None
     data = json.loads(path.read_text(encoding="utf-8"))
-    models = [m for m in MODELS if m in data]
+    models = [m for m in ALL_MODELS if m in data]
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.3), sharey=True)
     titles = {1: "Sarcastic tweets (higher = better)", 0: "Non-sarcastic tweets (lower = better)"}
     for ax, label in zip(axes, (1, 0), strict=True):
@@ -202,7 +235,7 @@ def plot_human_agreement(results_dir: Path, out_dir: Path) -> Path | None:
             ax.plot(
                 [r["n_humans_sarcastic"] for r in rows],
                 [r["pred_sarcastic_rate"] for r in rows],
-                "-o",
+                "--o" if name in VARIANTS else "-o",
                 color=COLORS[name],
                 linewidth=2,
                 markersize=6,
@@ -230,7 +263,7 @@ def plot_rephrase(results_dir: Path, out_dir: Path) -> Path | None:
     if not path.exists():
         return None
     data = json.loads(path.read_text(encoding="utf-8"))
-    models = [m for m in MODELS if m in data["test"]]
+    models = [m for m in ALL_MODELS if m in data["test"]]
     fig, (left, right) = plt.subplots(1, 2, figsize=(10, 3.3))
 
     splits = ("val", "test")
@@ -246,10 +279,10 @@ def plot_rephrase(results_dir: Path, out_dir: Path) -> Path | None:
         left.text(1.0, human - 0.02, f"humans {human:.2f}", color=TEXT_2, ha="center", va="top")
     n_pairs = [data[s][models[0]]["overall"]["n_pairs"] for s in splits]
     left.set_xticks(range(2), [f"val ({n_pairs[0]} pairs)", f"test, Task C ({n_pairs[1]} pairs)"])
-    left.set_ylim(0, 1.25)
+    left.set_ylim(0, 1.08)
     left.set_ylabel("tweet scored above its rephrase\n(dotted line: chance)")
     left.set_title("Which of the two is sarcastic? (pairwise accuracy)")
-    left.legend(loc="upper left", ncols=len(models))
+    _figure_legend(fig, left, len(models))
 
     keys = {
         "sarcastic_flagged": "original sarcastic tweet",

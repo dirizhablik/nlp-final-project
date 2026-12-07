@@ -12,6 +12,8 @@ _REGISTRY: dict[str, str] = {
     "rule": "src.models.rule_based:RuleBasedModel",
     "tfidf": "src.models.tfidf_lr:TfidfLRModel",
     "roberta": "src.models.roberta:RobertaModel",
+    "tfidf_aug": "src.models.tfidf_lr:TfidfAugModel",
+    "roberta_aug": "src.models.roberta:RobertaAugModel",
 }
 
 MODEL_NAMES: tuple[str, ...] = tuple(_REGISTRY)

@@ -17,13 +17,23 @@ import pandas as pd
 
 from src.utils import load_config, project_path
 
-MODEL_ORDER: tuple[str, ...] = ("majority", "always_sarcastic", "rule", "tfidf", "roberta")
+MODEL_ORDER: tuple[str, ...] = (
+    "majority",
+    "always_sarcastic",
+    "rule",
+    "tfidf",
+    "tfidf_aug",
+    "roberta",
+    "roberta_aug",
+)
 LABELS = {
     "majority": "Majority class",
     "always_sarcastic": "Always sarcastic",
     "rule": "Rule-based cues",
     "tfidf": "TF-IDF + LR",
     "roberta": "RoBERTa-base",
+    "tfidf_aug": "TF-IDF + LR, + rephrases",
+    "roberta_aug": "RoBERTa-base, + rephrases",
 }
 COLUMNS = {
     "f1": "F1 (sarc.)",

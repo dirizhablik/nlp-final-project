@@ -79,18 +79,48 @@ def best_threshold(
     return best["threshold"], best["val_f1_sarcastic"], results
 
 
+def _resample_idx(n: int, seed: int, n_resamples: int) -> np.ndarray:
+    return np.random.default_rng(seed).integers(0, n, size=(n_resamples, n))
+
+
+def _f1_rows(t: np.ndarray, p: np.ndarray) -> np.ndarray:
+    """F1 (sarcastic) of each row of resampled labels ``t`` and predictions ``p``."""
+    tp = (t & p).sum(axis=1)
+    denom = 2 * tp + (t ^ p).sum(axis=1)  # 2TP + FP + FN
+    return np.divide(2 * tp, denom, out=np.zeros(len(t)), where=denom > 0)
+
+
 def f1_bootstrap_ci(
     y_true: np.ndarray, y_pred: np.ndarray, seed: int, n_resamples: int = N_BOOTSTRAP
 ) -> list[float]:
     """95% percentile bootstrap interval [lo, hi] for F1 (sarcastic), resampling texts."""
     y_true, y_pred = np.asarray(y_true, dtype=int), np.asarray(y_pred, dtype=int)
-    idx = np.random.default_rng(seed).integers(0, len(y_true), size=(n_resamples, len(y_true)))
-    t, p = y_true[idx], y_pred[idx]
-    tp = (t & p).sum(axis=1)
-    errors = (t ^ p).sum(axis=1)  # FP + FN
-    denom = 2 * tp + errors
-    f1 = np.divide(2 * tp, denom, out=np.zeros(n_resamples), where=denom > 0)
+    idx = _resample_idx(len(y_true), seed, n_resamples)
+    f1 = _f1_rows(y_true[idx], y_pred[idx])
     return [round(float(v), 4) for v in np.percentile(f1, [2.5, 97.5])]
+
+
+def paired_f1_bootstrap(
+    y_true: np.ndarray,
+    pred_a: np.ndarray,
+    pred_b: np.ndarray,
+    seed: int,
+    n_resamples: int = N_BOOTSTRAP,
+) -> dict[str, Any]:
+    """F1(a) - F1(b) on the *same* resampled texts: the observed difference, a 95% CI,
+    and ``p_a_not_better``, the share of resamples where a does not beat b (a one-sided
+    bootstrap p-value). Overlapping per-model CIs do not decide this; a paired test does.
+    """
+    y_true = np.asarray(y_true, dtype=int)
+    pred_a, pred_b = np.asarray(pred_a, dtype=int), np.asarray(pred_b, dtype=int)
+    idx = _resample_idx(len(y_true), seed, n_resamples)
+    t = y_true[idx]
+    diff = _f1_rows(t, pred_a[idx]) - _f1_rows(t, pred_b[idx])
+    return {
+        "f1_diff": f1_sarcastic(y_true, pred_a) - f1_sarcastic(y_true, pred_b),
+        "f1_diff_ci95": [round(float(v), 4) for v in np.percentile(diff, [2.5, 97.5])],
+        "p_a_not_better": float((diff <= 0).mean()),
+    }
 
 
 def compute_metrics(

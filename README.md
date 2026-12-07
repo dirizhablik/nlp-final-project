@@ -121,10 +121,11 @@ has the same split.
 |---|---|
 | `src/models/base.py` | `SarcasmModel` abstract base class: the interface every model implements |
 | `src/models/baseline.py` + `configs/{majority,always_sarcastic}.yaml` | Reference baselines: majority class (always non-sarcastic) and always sarcastic |
-| `src/models/__init__.py` | Model registry (`majority`, `always_sarcastic`, `rule`, `tfidf`, `roberta`), lazily imported |
+| `src/models/__init__.py` | Model registry (`majority`, `always_sarcastic`, `rule`, `tfidf`, `roberta`, `tfidf_aug`, `roberta_aug`), lazily imported |
 | `src/models/rule_based.py` + `configs/rule.yaml` | Rule-based cue model |
 | `src/models/tfidf_lr.py` + `configs/tfidf.yaml` | TF-IDF + Logistic Regression |
 | `src/models/roberta.py` + `configs/roberta.yaml` | Fine-tuned roberta-base |
+| `configs/{tfidf,roberta}_aug.yaml` | `tfidf_aug` / `roberta_aug`: the same models, also trained on each train tweet's author rephrase as an extra non-sarcastic example (`src.data.with_rephrases`) |
 | `src/data.py` | Load, clean, split, stats, leakage checks |
 | `src/evaluate.py` | Metrics, timing, results/predictions writer |
 | `src/run.py` | Entry point: `python -m src.run --model ... --split ...` |
@@ -133,6 +134,7 @@ has the same split.
 | `src/experiments/human_comparison.py` | Model errors vs. the 5 third-party annotators per test tweet |
 | `src/analysis/results_table.py` | One Markdown/LaTeX table of metrics + efficiency for the report |
 | `src/analysis/plots.py` | Report figures, written to `results/figures/` |
+| `src/analysis/significance.py` | Paired bootstrap tests between models, and mean/SD over RoBERTa seeds |
 | `src/analysis/error_analysis.py` | Error overlap, cue/length/difficulty breakdowns and examples, written to `results/error_analysis.md` |
 | `configs/base.yaml` | Seed, paths, split size |
 | `notebooks/` | `01_eda.ipynb`: exploratory data analysis (read-only on `data/raw/`); `02_roberta_colab.ipynb`: RoBERTa + everything downstream on a Colab GPU |
@@ -174,13 +176,18 @@ To add a model: subclass `SarcasmModel`, add one line to the registry, and add `
 
 ```bash
 python -m src.data                                # build data/processed/ splits + stats
-for m in majority always_sarcastic rule tfidf roberta; do
+for m in majority always_sarcastic rule tfidf tfidf_aug roberta roberta_aug; do
   python -m src.run --model $m --split val        # fit, tune on val, save to checkpoints/
   python -m src.run --model $m --split test       # load the saved model, evaluate once on test
 done
+for m in roberta roberta_aug; do for seed in 1 2; do   # extra seeds -> results/<model>_seed<N>/
+  python -m src.run --model $m --split val --seed $seed
+  python -m src.run --model $m --split test --seed $seed
+done; done
 python -m src.experiments.rephrase                # -> results/rephrase.json, results/rephrase/
 python -m src.experiments.human_comparison        # -> results/human_comparison.json
 python -m src.analysis.error_analysis             # -> results/error_analysis.{md,json}
+python -m src.analysis.significance               # -> results/significance.json (paired tests, seeds)
 python -m src.analysis.plots                      # -> results/figures/*.png
 python -m src.analysis.results_table              # print the table (--format latex for the report)
 ```

@@ -31,6 +31,7 @@ from transformers import (
     get_linear_schedule_with_warmup,
 )
 
+from src.data import with_rephrases
 from src.evaluate import Timer, f1_sarcastic
 from src.models.base import SarcasmModel
 from src.utils import get_device
@@ -187,3 +188,12 @@ class RobertaModel(SarcasmModel):
             directory / WEIGHTS_DIR
         ).to(model.device)
         return model
+
+
+class RobertaAugModel(RobertaModel):
+    """RoBERTa trained on train plus the author rephrases as extra non-sarcastic examples."""
+
+    name = "roberta_aug"
+
+    def fit(self, train: pd.DataFrame, val: pd.DataFrame) -> None:
+        super().fit(with_rephrases(train), val)
