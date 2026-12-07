@@ -1,0 +1,93 @@
+{
+  "model": "roberta_aug_seed2",
+  "split": "val",
+  "metrics": {
+    "f1_sarcastic": 0.40606060606060607,
+    "f1_sarcastic_ci95": [
+      0.3415,
+      0.4686
+    ],
+    "precision_sarcastic": 0.3333333333333333,
+    "recall_sarcastic": 0.5193798449612403,
+    "accuracy": 0.6216216216216216,
+    "f1_macro": 0.5642201047300197,
+    "confusion_matrix": [
+      [
+        255,
+        134
+      ],
+      [
+        62,
+        67
+      ]
+    ],
+    "n": 518,
+    "n_true_sarcastic": 129,
+    "n_pred_sarcastic": 201,
+    "roc_auc": 0.605049720013551,
+    "pr_auc": 0.34925217305430944,
+    "pr_auc_chance": 0.24903474903474904
+  },
+  "seed": 2,
+  "train_seconds": 405.89422449600033,
+  "inference_seconds": 1.3896303080000507,
+  "n_parameters": 124647170,
+  "model_report": {
+    "best_params": {
+      "loss_weighting": "balanced",
+      "epoch": 2
+    },
+    "threshold": 0.5,
+    "history": [
+      {
+        "loss_weighting": "none",
+        "epoch": 1,
+        "val_f1_sarcastic": 0.0,
+        "epoch_seconds": 51.08161339800017
+      },
+      {
+        "loss_weighting": "none",
+        "epoch": 2,
+        "val_f1_sarcastic": 0.26666666666666666,
+        "epoch_seconds": 47.427622706999955
+      },
+      {
+        "loss_weighting": "none",
+        "epoch": 3,
+        "val_f1_sarcastic": 0.33707865168539325,
+        "epoch_seconds": 49.31781412600003
+      },
+      {
+        "loss_weighting": "none",
+        "epoch": 4,
+        "val_f1_sarcastic": 0.3904761904761905,
+        "epoch_seconds": 48.39788729300017
+      },
+      {
+        "loss_weighting": "balanced",
+        "epoch": 1,
+        "val_f1_sarcastic": 0.3312883435582822,
+        "epoch_seconds": 48.58536167000011
+      },
+      {
+        "loss_weighting": "balanced",
+        "epoch": 2,
+        "val_f1_sarcastic": 0.40606060606060607,
+        "epoch_seconds": 48.652480579999974
+      },
+      {
+        "loss_weighting": "balanced",
+        "epoch": 3,
+        "val_f1_sarcastic": 0.34210526315789475,
+        "epoch_seconds": 48.55843525099954
+      },
+      {
+        "loss_weighting": "balanced",
+        "epoch": 4,
+        "val_f1_sarcastic": 0.3898916967509025,
+        "epoch_seconds": 48.85473515600006
+      }
+    ],
+    "device": "cuda"
+  }
+}

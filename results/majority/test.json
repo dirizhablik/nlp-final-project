@@ -29,7 +29,7 @@
     "pr_auc_chance": 0.14285714285714285
   },
   "seed": 42,
-  "inference_seconds": 6.252000048334594e-06,
+  "inference_seconds": 5.185999953027931e-06,
   "n_parameters": 0,
   "model_report": {}
 }

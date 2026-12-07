@@ -17,10 +17,9 @@ with human annotators, and error analysis.
 **Primary metric:** F1 on the sarcastic class (`f1_score(..., average="binary", pos_label=1)`),
 as defined by the shared task. We also report precision, recall, accuracy and the confusion matrix.
 
-> **Status:** all code is in place: data pipeline, shared evaluation, baselines, rule-based,
-> TF-IDF + LR, fine-tuned RoBERTa (`src/models/roberta.py`), the rephrasing experiment, the
-> human comparison, error analysis, the results table and the figures. RoBERTa's results are
-> pending its first full training run, which needs a GPU (`notebooks/02_roberta_colab.ipynb`).
+> **Status:** complete. All models (incl. rephrase-augmented variants and 3 RoBERTa seeds),
+> experiments, significance tests, error analysis and figures are in `results/`; the report is
+> `report/final_report.md`. RoBERTa was trained on a Colab GPU (`notebooks/02_roberta_colab.ipynb`).
 
 ## Setup
 
@@ -209,13 +208,17 @@ Test-set results (official test, 1,400 tweets, 14.3% sarcastic):
 | Always sarcastic | 0.399 | 0.250 | [0.222, 0.278] | 0.143 | 1.000 | 0.143 | 0.500 |
 | Rule-based cues (weights + threshold tuned on val) | 0.370 | 0.300 | [0.262, 0.338] | 0.191 | 0.695 | 0.537 | 0.654 |
 | TF-IDF + LR (C=1, balanced, threshold 0.5) | 0.360 | 0.285 | [0.239, 0.329] | 0.211 | 0.440 | 0.685 | 0.620 |
-| RoBERTa-base | pending | pending | | | | | |
+| TF-IDF + LR + rephrases (`tfidf_aug`) | 0.362 | 0.259 | [0.211, 0.305] | 0.207 | 0.345 | 0.718 | 0.607 |
+| RoBERTa-base (seed 42; balanced loss, epoch 4) | 0.466 | 0.366 | [0.312, 0.421] | 0.293 | 0.490 | 0.758 | 0.686 |
+| RoBERTa-base + rephrases (`roberta_aug`, seed 42) | 0.433 | 0.363 | [0.314, 0.410] | 0.276 | 0.530 | 0.734 | 0.677 |
 | Human majority vote (5 annotators) | – | 0.613 | [0.562, 0.656] | 0.495 | 0.805 | 0.855 | 0.906 |
 
 Each `results/<model>/<split>.json` also has PR-AUC and its chance level (the share of
 sarcastic texts). The F1 CI is a 1,000-resample bootstrap over test texts, seeded from
-`configs/base.yaml`. The rule-based and TF-IDF intervals overlap, so neither model is
-clearly better yet.
+`configs/base.yaml`. `results/significance.json` has paired bootstrap tests between models:
+RoBERTa beats the rule-based model by +0.066 F1 (95% CI [+0.018, +0.121]) and TF-IDF by +0.081
+([+0.033, +0.132]); rule-based vs TF-IDF is not significant (+0.015, [−0.033, +0.060]). Over three
+seeds (42, 1, 2), RoBERTa's test F1 is 0.378 ± 0.038 and `roberta_aug`'s 0.342 ± 0.063.
 
 Sarcastic F1 depends on how common sarcasm is in a split. The always-sarcastic baseline gets
 2p / (1 + p) for a sarcastic share p: 0.25 on test, 0.40 on val, 0.67 on a 50/50 set. So compare
@@ -230,7 +233,7 @@ TF-IDF's threshold on val (it picked 0.40) raised val F1 to 0.443 but lowered te
 So TF-IDF keeps a fixed 0.5 threshold, and `class_weight="balanced"` handles the imbalance (see
 `configs/tfidf.yaml` to rerun that ablation).
 
-### Robustness experiments (rule-based and TF-IDF; RoBERTa pending)
+### Robustness experiments
 
 **Rephrasing** (`results/rephrase.json`). Each sarcastic tweet is paired with its author's
 non-sarcastic rephrase of the same meaning: 129 pairs from val, 200 Task C pairs from test.
@@ -240,25 +243,31 @@ non-sarcastic rephrase of the same meaning: 129 pairs from val, 200 Task C pairs
 | Model | val pairwise acc. | test pairwise acc. | test: tweet flagged | test: rephrase flagged |
 |---|---|---|---|---|
 | Rule-based | 0.593 | 0.630 | 0.640 | 0.500 |
-| TF-IDF + LR | 0.504 | 0.558 | 0.435 | 0.375 |
+| TF-IDF + LR | 0.504 | 0.557 | 0.435 | 0.375 |
+| TF-IDF + LR + rephrases | 0.721 | 0.662 | 0.330 | 0.145 |
+| RoBERTa-base (seed 42) | 0.659 | 0.685 | 0.455 | 0.155 |
+| RoBERTa-base + rephrases (seed 42) | 0.930 | 0.860 | 0.445 | 0.055 |
 | Humans (Task C majority) | – | 0.970 | – | – |
 
-Both models flag a large share of the plain rephrasings too. TF-IDF is near chance at telling
-a tweet from its rephrase, which fits a model that keys on topic words shared by both texts.
+TF-IDF is near chance at telling a tweet from its rephrase, which fits a model that keys on topic
+words shared by both texts; RoBERTa separates the pairs best of the three main models. Training on
+the train rephrases (`*_aug`) raises pairwise accuracy a lot but not test F1 (see the report,
+Section 5.6).
 
 **Human difficulty** (`results/human_comparison.json`). Of the 200 sarcastic test tweets, 161 were
 recognized by at least 3 of 5 annotators ("easy") and 39 were not ("hard").
 
-| Model | recall, easy | recall, hard | Cohen's κ with human majority |
-|---|---|---|---|
-| Rule-based | 0.745 | 0.487 | 0.099 |
-| TF-IDF + LR | 0.497 | 0.205 | 0.150 |
+| Model | recall, easy | recall, hard | false-positive rate (sincere, clear to humans) | Cohen's κ with human majority |
+|---|---|---|---|---|
+| Rule-based | 0.745 | 0.487 | 0.486 | 0.099 |
+| TF-IDF + LR | 0.497 | 0.205 | 0.262 | 0.150 |
+| RoBERTa-base | 0.565 | 0.179 | 0.162 | 0.326 |
 
-Both models lose most on the tweets humans also miss, but they agree with humans only slightly
-overall (κ < 0.2). `results/error_analysis.md` has the error overlap, per-cue precision,
+On human-hard sarcasm every model flags tweets at about its false-positive rate, i.e. none detects
+it. RoBERTa's advantage is on human-easy sarcasm, and it agrees most with the annotators. `results/error_analysis.md` has the error overlap, per-cue precision,
 length breakdown and examples; `results/figures/` has the plots.
 
-The draft final report is `report/final_report.md`; its `[TODO: RoBERTa]` gaps are filled after the Colab run.
+The final report is `report/final_report.md`.
 
 ### Experimental protocol
 

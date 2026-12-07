@@ -1,0 +1,186 @@
+{
+  "pairwise": [
+    {
+      "a": "rule",
+      "b": "tfidf",
+      "f1_diff": 0.014964767162225057,
+      "f1_diff_ci95": [
+        -0.0329,
+        0.0601
+      ],
+      "p_a_not_better": 0.263
+    },
+    {
+      "a": "rule",
+      "b": "tfidf_aug",
+      "f1_diff": 0.04130416283395266,
+      "f1_diff_ci95": [
+        -0.0124,
+        0.0895
+      ],
+      "p_a_not_better": 0.066
+    },
+    {
+      "a": "rule",
+      "b": "roberta",
+      "f1_diff": -0.06613915746553362,
+      "f1_diff_ci95": [
+        -0.1208,
+        -0.018
+      ],
+      "p_a_not_better": 0.996
+    },
+    {
+      "a": "rule",
+      "b": "roberta_aug",
+      "f1_diff": -0.06279771590875471,
+      "f1_diff_ci95": [
+        -0.1088,
+        -0.0183
+      ],
+      "p_a_not_better": 0.997
+    },
+    {
+      "a": "tfidf",
+      "b": "tfidf_aug",
+      "f1_diff": 0.026339395671727606,
+      "f1_diff_ci95": [
+        -0.0049,
+        0.0568
+      ],
+      "p_a_not_better": 0.048
+    },
+    {
+      "a": "tfidf",
+      "b": "roberta",
+      "f1_diff": -0.08110392462775867,
+      "f1_diff_ci95": [
+        -0.1316,
+        -0.0333
+      ],
+      "p_a_not_better": 1.0
+    },
+    {
+      "a": "tfidf",
+      "b": "roberta_aug",
+      "f1_diff": -0.07776248307097977,
+      "f1_diff_ci95": [
+        -0.1248,
+        -0.0332
+      ],
+      "p_a_not_better": 1.0
+    },
+    {
+      "a": "tfidf_aug",
+      "b": "roberta",
+      "f1_diff": -0.10744332029948628,
+      "f1_diff_ci95": [
+        -0.1641,
+        -0.05
+      ],
+      "p_a_not_better": 1.0
+    },
+    {
+      "a": "tfidf_aug",
+      "b": "roberta_aug",
+      "f1_diff": -0.10410187874270738,
+      "f1_diff_ci95": [
+        -0.151,
+        -0.0552
+      ],
+      "p_a_not_better": 1.0
+    },
+    {
+      "a": "roberta",
+      "b": "roberta_aug",
+      "f1_diff": 0.0033414415567789013,
+      "f1_diff_ci95": [
+        -0.0367,
+        0.0439
+      ],
+      "p_a_not_better": 0.456
+    }
+  ],
+  "seeds": {
+    "roberta": {
+      "runs": [
+        {
+          "seed": 1,
+          "run": "roberta_seed1",
+          "val_f1": 0.4715447154471545,
+          "test_f1": 0.3475177304964539,
+          "test_roc_auc": 0.676925,
+          "rephrase_test_pairwise": 0.66
+        },
+        {
+          "seed": 2,
+          "run": "roberta_seed2",
+          "val_f1": 0.4253393665158371,
+          "test_f1": 0.4214876033057851,
+          "test_roc_auc": 0.7144666666666667,
+          "rephrase_test_pairwise": 0.74
+        },
+        {
+          "seed": 42,
+          "run": "roberta",
+          "val_f1": 0.46586345381526106,
+          "test_f1": 0.3663551401869159,
+          "test_roc_auc": 0.6860041666666666,
+          "rephrase_test_pairwise": 0.685
+        }
+      ],
+      "mean": {
+        "val_f1": 0.4542491785927509,
+        "test_f1": 0.37845349132971834,
+        "test_roc_auc": 0.6924652777777779,
+        "rephrase_test_pairwise": 0.695
+      },
+      "sd": {
+        "val_f1": 0.025197263922385676,
+        "test_f1": 0.03844038366273248,
+        "test_roc_auc": 0.019587078690309363,
+        "rephrase_test_pairwise": 0.040926763859362225
+      }
+    },
+    "roberta_aug": {
+      "runs": [
+        {
+          "seed": 1,
+          "run": "roberta_aug_seed1",
+          "val_f1": 0.4174757281553398,
+          "test_f1": 0.391705069124424,
+          "test_roc_auc": 0.645675,
+          "rephrase_test_pairwise": 0.76
+        },
+        {
+          "seed": 2,
+          "run": "roberta_aug_seed2",
+          "val_f1": 0.40606060606060607,
+          "test_f1": 0.27076923076923076,
+          "test_roc_auc": 0.5707708333333333,
+          "rephrase_test_pairwise": 0.76
+        },
+        {
+          "seed": 42,
+          "run": "roberta_aug",
+          "val_f1": 0.43333333333333335,
+          "test_f1": 0.363013698630137,
+          "test_roc_auc": 0.6770833333333333,
+          "rephrase_test_pairwise": 0.86
+        }
+      ],
+      "mean": {
+        "val_f1": 0.4189565558497597,
+        "test_f1": 0.3418293328412639,
+        "test_roc_auc": 0.6311763888888888,
+        "rephrase_test_pairwise": 0.7933333333333333
+      },
+      "sd": {
+        "val_f1": 0.013696534277639779,
+        "test_f1": 0.06318981140244001,
+        "test_roc_auc": 0.05461908281155884,
+        "rephrase_test_pairwise": 0.05773502691896257
+      }
+    }
+  }
+}

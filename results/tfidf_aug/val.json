@@ -1,0 +1,291 @@
+{
+  "model": "tfidf_aug",
+  "split": "val",
+  "metrics": {
+    "f1_sarcastic": 0.3622641509433962,
+    "f1_sarcastic_ci95": [
+      0.2857,
+      0.4338
+    ],
+    "precision_sarcastic": 0.35294117647058826,
+    "recall_sarcastic": 0.37209302325581395,
+    "accuracy": 0.6737451737451737,
+    "f1_macro": 0.5715341506986761,
+    "confusion_matrix": [
+      [
+        301,
+        88
+      ],
+      [
+        81,
+        48
+      ]
+    ],
+    "n": 518,
+    "n_true_sarcastic": 129,
+    "n_pred_sarcastic": 136,
+    "roc_auc": 0.6219684741236723,
+    "pr_auc": 0.3286743542823759,
+    "pr_auc_chance": 0.24903474903474904
+  },
+  "seed": 42,
+  "train_seconds": 22.82738709299997,
+  "inference_seconds": 0.016315084000098068,
+  "n_features": 10390,
+  "n_parameters": 10391,
+  "model_report": {
+    "best_params": {
+      "C": 0.1,
+      "class_weight": "balanced"
+    },
+    "threshold": 0.5,
+    "grid_results": [
+      {
+        "C": 0.01,
+        "class_weight": null,
+        "threshold": 0.5,
+        "val_f1_sarcastic": 0.0,
+        "val_f1_sarcastic_at_0.5": 0.0,
+        "fit_seconds": 0.3565949589999491
+      },
+      {
+        "C": 0.01,
+        "class_weight": "balanced",
+        "threshold": 0.5,
+        "val_f1_sarcastic": 0.3595505617977528,
+        "val_f1_sarcastic_at_0.5": 0.3595505617977528,
+        "fit_seconds": 0.19820669299997462
+      },
+      {
+        "C": 0.1,
+        "class_weight": null,
+        "threshold": 0.5,
+        "val_f1_sarcastic": 0.0,
+        "val_f1_sarcastic_at_0.5": 0.0,
+        "fit_seconds": 0.9136274990000857
+      },
+      {
+        "C": 0.1,
+        "class_weight": "balanced",
+        "threshold": 0.5,
+        "val_f1_sarcastic": 0.3622641509433962,
+        "val_f1_sarcastic_at_0.5": 0.3622641509433962,
+        "fit_seconds": 0.3518484820001504
+      },
+      {
+        "C": 1.0,
+        "class_weight": null,
+        "threshold": 0.5,
+        "val_f1_sarcastic": 0.0,
+        "val_f1_sarcastic_at_0.5": 0.0,
+        "fit_seconds": 1.6975392360000114
+      },
+      {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "threshold": 0.5,
+        "val_f1_sarcastic": 0.321285140562249,
+        "val_f1_sarcastic_at_0.5": 0.321285140562249,
+        "fit_seconds": 1.4773598589999892
+      },
+      {
+        "C": 10.0,
+        "class_weight": null,
+        "threshold": 0.5,
+        "val_f1_sarcastic": 0.14814814814814814,
+        "val_f1_sarcastic_at_0.5": 0.14814814814814814,
+        "fit_seconds": 3.90915145200006
+      },
+      {
+        "C": 10.0,
+        "class_weight": "balanced",
+        "threshold": 0.5,
+        "val_f1_sarcastic": 0.2807017543859649,
+        "val_f1_sarcastic_at_0.5": 0.2807017543859649,
+        "fit_seconds": 2.62573772199994
+      },
+      {
+        "C": 100.0,
+        "class_weight": null,
+        "threshold": 0.5,
+        "val_f1_sarcastic": 0.17204301075268819,
+        "val_f1_sarcastic_at_0.5": 0.17204301075268819,
+        "fit_seconds": 6.351571281999895
+      },
+      {
+        "C": 100.0,
+        "class_weight": "balanced",
+        "threshold": 0.5,
+        "val_f1_sarcastic": 0.25925925925925924,
+        "val_f1_sarcastic_at_0.5": 0.25925925925925924,
+        "fit_seconds": 4.277919998000016
+      }
+    ],
+    "top_features": {
+      "sarcastic": [
+        [
+          "user",
+          0.6055
+        ],
+        [
+          "love",
+          0.5424
+        ],
+        [
+          "you",
+          0.3951
+        ],
+        [
+          "wait",
+          0.3364
+        ],
+        [
+          "wow",
+          0.314
+        ],
+        [
+          "on",
+          0.2705
+        ],
+        [
+          "fun",
+          0.2616
+        ],
+        [
+          "oh",
+          0.2594
+        ],
+        [
+          "nice",
+          0.2533
+        ],
+        [
+          "love it",
+          0.2372
+        ],
+        [
+          "user user",
+          0.2291
+        ],
+        [
+          "lol",
+          0.2284
+        ],
+        [
+          "dying",
+          0.2206
+        ],
+        [
+          "how",
+          0.2111
+        ],
+        [
+          "for",
+          0.208
+        ],
+        [
+          "you re",
+          0.2059
+        ],
+        [
+          "cool",
+          0.205
+        ],
+        [
+          "you know",
+          0.1994
+        ],
+        [
+          "they",
+          0.1889
+        ],
+        [
+          "your",
+          0.1877
+        ]
+      ],
+      "non_sarcastic": [
+        [
+          "url",
+          -0.6092
+        ],
+        [
+          "are",
+          -0.3745
+        ],
+        [
+          "want",
+          -0.3262
+        ],
+        [
+          "not",
+          -0.3003
+        ],
+        [
+          "was",
+          -0.2914
+        ],
+        [
+          "am",
+          -0.2713
+        ],
+        [
+          "this",
+          -0.2479
+        ],
+        [
+          "the",
+          -0.2432
+        ],
+        [
+          "want to",
+          -0.2181
+        ],
+        [
+          "hate",
+          -0.214
+        ],
+        [
+          "new",
+          -0.203
+        ],
+        [
+          "there",
+          -0.2028
+        ],
+        [
+          "so",
+          -0.1973
+        ],
+        [
+          "please",
+          -0.1935
+        ],
+        [
+          "wish",
+          -0.189
+        ],
+        [
+          "is not",
+          -0.1884
+        ],
+        [
+          "do not",
+          -0.1867
+        ],
+        [
+          "why",
+          -0.1847
+        ],
+        [
+          "and",
+          -0.1775
+        ],
+        [
+          "them",
+          -0.155
+        ]
+      ]
+    }
+  }
+}
